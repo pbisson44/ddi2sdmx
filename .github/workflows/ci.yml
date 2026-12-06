@@ -9,6 +9,10 @@ on:
     branches: ["main"]
   workflow_dispatch:
 
+# The jobs only read the code: the token gets nothing more.
+permissions:
+  contents: read
+
 # A new push to the same PR cancels the run still going for the old one.
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
