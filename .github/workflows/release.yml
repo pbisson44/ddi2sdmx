@@ -97,13 +97,17 @@ jobs:
       - name: Check a second build gives the same files
         run: bash scripts/reproducible_build.sh
 
+      # attest-sbom takes one file path, not a pattern: name the file here.
       - name: Software bill of materials (CycloneDX)
+        id: sbom
         run: |
           uv venv --quiet .sbom-env
           uv pip install --quiet --python .sbom-env dist/*.whl
           mkdir -p sbom
+          path="sbom/$(basename dist/*.whl .whl).cdx.json"
           uvx --from cyclonedx-bom==7.6.0 cyclonedx-py environment \
-            --of JSON -o "sbom/$(basename dist/*.whl .whl).cdx.json" .sbom-env
+            --of JSON -o "$path" .sbom-env
+          echo "path=$path" >> "$GITHUB_OUTPUT"
 
       - name: Attest build provenance (SLSA)
         uses: actions/attest-build-provenance@v2
@@ -114,7 +118,7 @@ jobs:
         uses: actions/attest-sbom@v4
         with:
           subject-path: dist/*.whl
-          sbom-path: sbom/*.cdx.json
+          sbom-path: ${{ steps.sbom.outputs.path }}
 
       - name: Upload the SBOM
         uses: actions/upload-artifact@v4

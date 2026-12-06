@@ -1,11 +1,37 @@
 # ddi2sdmx
 
-[![PyPI version](https://img.shields.io/pypi/v/ddi2sdmx)](https://pypi.org/project/ddi2sdmx/)
-[![Python versions](https://img.shields.io/pypi/pyversions/ddi2sdmx)](https://pypi.org/project/ddi2sdmx/)
-[![License: MIT](https://img.shields.io/github/license/pbisson44/ddi2sdmx)](https://github.com/pbisson44/ddi2sdmx/blob/main/LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/pbisson44/ddi2sdmx/ci.yml?branch=main&label=CI)](https://github.com/pbisson44/ddi2sdmx/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/ddi2sdmx?logo=pypi&logoColor=white)](https://pypi.org/project/ddi2sdmx/)
+[![Python](https://img.shields.io/pypi/pyversions/ddi2sdmx?logo=python&logoColor=white)](https://pypi.org/project/ddi2sdmx/)
+[![Downloads](https://img.shields.io/pypi/dm/ddi2sdmx?logo=pypi&logoColor=white)](https://pypi.org/project/ddi2sdmx/)
+[![Development status](https://img.shields.io/pypi/status/ddi2sdmx)](https://pypi.org/project/ddi2sdmx/)
+[![Typed](https://img.shields.io/pypi/types/ddi2sdmx)](https://peps.python.org/pep-0561/)
+[![Rust reader](https://img.shields.io/pypi/v/ddi2sdmx-core?label=ddi2sdmx-core&logo=rust&logoColor=white)](https://pypi.org/project/ddi2sdmx-core/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/pbisson44/ddi2sdmx/blob/main/LICENSE)
+
+[![DDI](https://img.shields.io/badge/DDI-Lifecycle%203.1%20%7C%203.2%20%7C%203.3%20%C2%B7%20Codebook%202.5%20%7C%202.6-6a4c93)](https://ddialliance.org/)
+[![SDMX](https://img.shields.io/badge/SDMX-ML%203.0%20%7C%202.1%20%C2%B7%20JSON%202.0-1f6feb)](https://sdmx.org/)
+[![Provenance](https://img.shields.io/badge/provenance-W3C%20PROV--O-0b7285)](https://www.w3.org/TR/prov-o/)
+[![UNECE](https://img.shields.io/badge/follows-UNECE%20HLG--MOS%20report-009edb)](https://pbisson44.github.io/ddi2sdmx/concepts/unece-report/)
+
+[![CI](https://img.shields.io/github/actions/workflow/status/pbisson44/ddi2sdmx/ci.yml?branch=main&label=CI&logo=github)](https://github.com/pbisson44/ddi2sdmx/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/github/actions/workflow/status/pbisson44/ddi2sdmx/docs.yml?branch=main&label=docs%20EN%20%7C%20FR&logo=readthedocs&logoColor=white)](https://pbisson44.github.io/ddi2sdmx/)
+[![Coverage](https://img.shields.io/badge/coverage-%E2%89%A598%25%20lines%2Bbranches%20%28CI%20gate%29-brightgreen.svg)](https://github.com/pbisson44/ddi2sdmx/blob/main/scripts/check.sh)
+
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Type checking](https://img.shields.io/badge/type%20checking-mypy%20strict-1678be?logo=mypy&logoColor=white)](https://mypy-lang.org/)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/pbisson44)
+
+[Documentation](https://pbisson44.github.io/ddi2sdmx/) |
+[Documentation en français](https://pbisson44.github.io/ddi2sdmx/fr/) |
+[Getting started](https://pbisson44.github.io/ddi2sdmx/curriculum/module-02-install/) |
+[Training curriculum](https://pbisson44.github.io/ddi2sdmx/curriculum/) |
+[PyPI](https://pypi.org/project/ddi2sdmx/) |
+[Changelog](https://github.com/pbisson44/ddi2sdmx/blob/main/CHANGELOG.md)
 
 *[Français plus bas](#documentation-en-français)*
+
+---
 
 ## What it does
 
