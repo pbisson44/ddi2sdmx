@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.2 DDIInstance (not a FragmentInstance).
+     Objects sit inside schemes, as most non-Colectica tools export them.
+     Valid against the official DDI-L 3.2 schema. -->
+<ddi:DDIInstance xmlns:ddi="ddi:instance:3_2" xmlns:r="ddi:reusable:3_2"
+    xmlns:s="ddi:studyunit:3_2" xmlns:c="ddi:conceptualcomponent:3_2"
+    xmlns:d="ddi:datacollection:3_2" xmlns:l="ddi:logicalproduct:3_2"
+    xmlns:pi="ddi:physicalinstance:3_2">
+  <r:Agency>ca.example</r:Agency>
+  <r:ID>instance-1</r:ID>
+  <r:Version>1</r:Version>
+  <s:StudyUnit>
+    <r:Agency>ca.example</r:Agency>
+    <r:ID>study-1</r:ID>
+    <r:Version>1</r:Version>
+    <r:Citation>
+      <r:Title><r:String xml:lang="en">Example Health Survey</r:String>
+        <r:String xml:lang="fr">Enquête exemple sur la santé</r:String></r:Title>
+    </r:Citation>
+    <c:ConceptualComponent>
+      <r:Agency>ca.example</r:Agency>
+      <r:ID>cc-1</r:ID>
+      <r:Version>1</r:Version>
+      <c:ConceptScheme>
+        <r:Agency>ca.example</r:Agency>
+        <r:ID>cs-1</r:ID>
+        <r:Version>1</r:Version>
+        <c:Concept>
+          <r:Agency>ca.example</r:Agency>
+          <r:ID>concept-health</r:ID>
+          <r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Self-rated health</r:Content>
+            <r:Content xml:lang="fr">Santé autoévaluée</r:Content></r:Label>
+          <r:Description><r:Content xml:lang="en">How a person rates their own health.</r:Content>
+            <r:Content xml:lang="fr">Façon dont une personne évalue sa propre santé.</r:Content></r:Description>
+        </c:Concept>
+      </c:ConceptScheme>
+    </c:ConceptualComponent>
+    <d:DataCollection>
+      <r:Agency>ca.example</r:Agency>
+      <r:ID>dc-1</r:ID>
+      <r:Version>1</r:Version>
+      <d:QuestionScheme>
+        <r:Agency>ca.example</r:Agency>
+        <r:ID>qs-1</r:ID>
+        <r:Version>1</r:Version>
+        <d:QuestionItem>
+          <r:Agency>ca.example</r:Agency>
+          <r:ID>q-province</r:ID>
+          <r:Version>1</r:Version>
+          <d:QuestionText audienceLanguage="en"><d:LiteralText><d:Text>In which province do you live?</d:Text></d:LiteralText></d:QuestionText>
+          <d:QuestionText audienceLanguage="fr"><d:LiteralText><d:Text>Dans quelle province habitez-vous?</d:Text></d:LiteralText></d:QuestionText>
+        </d:QuestionItem>
+      </d:QuestionScheme>
+    </d:DataCollection>
+    <l:LogicalProduct>
+      <r:Agency>ca.example</r:Agency>
+      <r:ID>lp-1</r:ID>
+      <r:Version>1</r:Version>
+      <l:DataRelationship>
+        <r:Agency>ca.example</r:Agency>
+        <r:ID>dr-1</r:ID>
+        <r:Version>1</r:Version>
+        <l:LogicalRecord>
+          <r:Agency>ca.example</r:Agency>
+          <r:ID>lr-1</r:ID>
+          <r:Version>1</r:Version>
+          <l:VariablesInRecord>
+            <l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-prov</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+            <l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-health</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+            <l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-age</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+          </l:VariablesInRecord>
+        </l:LogicalRecord>
+      </l:DataRelationship>
+      <l:CategoryScheme>
+        <r:Agency>ca.example</r:Agency>
+        <r:ID>cats-1</r:ID>
+        <r:Version>1</r:Version>
+        <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-east</r:ID><r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Eastern Canada</r:Content><r:Content xml:lang="fr">Est du Canada</r:Content></r:Label></l:Category>
+        <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-ns</r:ID><r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Nova Scotia</r:Content><r:Content xml:lang="fr">Nouvelle-Écosse</r:Content></r:Label></l:Category>
+        <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-qc</r:ID><r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Quebec</r:Content><r:Content xml:lang="fr">Québec</r:Content></r:Label></l:Category>
+        <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-good</r:ID><r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Good</r:Content><r:Content xml:lang="fr">Bonne</r:Content></r:Label></l:Category>
+        <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-poor</r:ID><r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Poor</r:Content><r:Content xml:lang="fr">Mauvaise</r:Content></r:Label></l:Category>
+      </l:CategoryScheme>
+      <l:CodeListScheme>
+        <r:Agency>ca.example</r:Agency>
+        <r:ID>cls-1</r:ID>
+        <r:Version>1</r:Version>
+        <l:CodeList>
+          <r:Agency>ca.example</r:Agency>
+          <r:ID>cl-geo</r:ID>
+          <r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Geography</r:Content><r:Content xml:lang="fr">Géographie</r:Content></r:Label>
+          <l:Code>
+            <r:Agency>ca.example</r:Agency><r:ID>code-east</r:ID><r:Version>1</r:Version>
+            <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-east</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+            <r:Value>E</r:Value>
+            <l:Code>
+              <r:Agency>ca.example</r:Agency><r:ID>code-ns</r:ID><r:Version>1</r:Version>
+              <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-ns</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+              <r:Value>12</r:Value>
+            </l:Code>
+            <l:Code>
+              <r:Agency>ca.example</r:Agency><r:ID>code-qc</r:ID><r:Version>1</r:Version>
+              <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-qc</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+              <r:Value>24</r:Value>
+            </l:Code>
+          </l:Code>
+        </l:CodeList>
+        <l:CodeList>
+          <r:Agency>ca.example</r:Agency>
+          <r:ID>cl-health</r:ID>
+          <r:Version>1</r:Version>
+          <r:Label><r:Content xml:lang="en">Health rating</r:Content><r:Content xml:lang="fr">Cote de santé</r:Content></r:Label>
+          <l:Code>
+            <r:Agency>ca.example</r:Agency><r:ID>code-good</r:ID><r:Version>1</r:Version>
+            <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-good</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+            <r:Value>1</r:Value>
+          </l:Code>
+          <l:Code>
+            <r:Agency>ca.example</r:Agency><r:ID>code-poor</r:ID><r:Version>1</r:Version>
+            <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-poor</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+            <r:Value>2</r:Value>
+          </l:Code>
+        </l:CodeList>
+      </l:CodeListScheme>
+      <l:VariableScheme>
+        <r:Agency>ca.example</r:Agency>
+        <r:ID>vs-1</r:ID>
+        <r:Version>1</r:Version>
+        <l:Variable>
+          <r:Agency>ca.example</r:Agency><r:ID>v-prov</r:ID><r:Version>1</r:Version>
+          <l:VariableName><r:String>PROV</r:String></l:VariableName>
+          <r:Label><r:Content xml:lang="en">Province of residence</r:Content><r:Content xml:lang="fr">Province de résidence</r:Content></r:Label>
+          <r:QuestionReference><r:Agency>ca.example</r:Agency><r:ID>q-province</r:ID><r:Version>1</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></r:QuestionReference>
+          <l:VariableRepresentation>
+            <r:CodeRepresentation>
+              <r:CodeListReference><r:Agency>ca.example</r:Agency><r:ID>cl-geo</r:ID><r:Version>1</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference>
+            </r:CodeRepresentation>
+          </l:VariableRepresentation>
+        </l:Variable>
+        <l:Variable>
+          <r:Agency>ca.example</r:Agency><r:ID>v-health</r:ID><r:Version>1</r:Version>
+          <l:VariableName><r:String>GENHLTH</r:String></l:VariableName>
+          <r:ConceptReference><r:Agency>ca.example</r:Agency><r:ID>concept-health</r:ID><r:Version>1</r:Version><r:TypeOfObject>Concept</r:TypeOfObject></r:ConceptReference>
+          <l:VariableRepresentation>
+            <r:CodeRepresentation>
+              <r:CodeListReference><r:Agency>ca.example</r:Agency><r:ID>cl-health</r:ID><r:Version>1</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference>
+            </r:CodeRepresentation>
+          </l:VariableRepresentation>
+        </l:Variable>
+        <l:Variable>
+          <r:Agency>ca.example</r:Agency><r:ID>v-age</r:ID><r:Version>1</r:Version>
+          <l:VariableName><r:String>AGE</r:String></l:VariableName>
+          <r:Label><r:Content xml:lang="en">Age in years</r:Content><r:Content xml:lang="fr">Âge en années</r:Content></r:Label>
+          <l:VariableRepresentation>
+            <r:NumericRepresentation><r:NumericTypeCode>Integer</r:NumericTypeCode></r:NumericRepresentation>
+          </l:VariableRepresentation>
+        </l:Variable>
+      </l:VariableScheme>
+    </l:LogicalProduct>
+    <pi:PhysicalInstance>
+      <r:Agency>ca.example</r:Agency>
+      <r:ID>pi-2025</r:ID>
+      <r:Version>1</r:Version>
+      <r:Citation><r:Title><r:String xml:lang="en">Example Health Survey 2025</r:String>
+        <r:String xml:lang="fr">Enquête exemple sur la santé 2025</r:String></r:Title></r:Citation>
+      <r:DataRelationshipReference><r:Agency>ca.example</r:Agency><r:ID>dr-1</r:ID><r:Version>1</r:Version><r:TypeOfObject>DataRelationship</r:TypeOfObject></r:DataRelationshipReference>
+    </pi:PhysicalInstance>
+  </s:StudyUnit>
+</ddi:DDIInstance>

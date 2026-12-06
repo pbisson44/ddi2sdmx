@@ -1,0 +1,241 @@
+# The English documentation site. The French one is zensical.fr.toml; keep the
+# two in step (tests/test_docs_site.py checks). Build both: scripts/build_docs.sh.
+# Preview: uv run zensical serve
+
+[project]
+site_name = "ddi2sdmx"
+site_description = "Turn DDI-Lifecycle and DDI-Codebook survey metadata into validated, bilingual SDMX structure messages."
+site_url = "https://pbisson44.github.io/ddi2sdmx/"
+repo_url = "https://github.com/pbisson44/ddi2sdmx"
+repo_name = "pbisson44/ddi2sdmx"
+edit_uri = "edit/main/docs/en/"
+copyright = "MIT licence · DDI schemas © DDI Alliance (CC BY 4.0) · SDMX schemas © SDMX"
+docs_dir = "docs/en"
+site_dir = "site"
+extra_css = ["assets/site.css"]
+extra_javascript = ["assets/site.js"]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Learn" = [
+    "curriculum/index.md",
+    { "Tier 1: Foundations" = [
+      { "1. DDI and SDMX" = "curriculum/module-01-ddi-and-sdmx.md" },
+      { "2. Install ddi2sdmx" = "curriculum/module-02-install.md" },
+      { "3. Look inside a DDI file" = "curriculum/module-03-inspect.md" },
+      { "4. Your first conversion" = "curriculum/module-04-first-conversion.md" },
+      { "5. Languages, formats and config" = "curriculum/module-05-languages-formats-config.md" },
+    ] },
+    { "Tier 2: Real-world skills" = [
+      { "6. Survey waves and series" = "curriculum/module-06-waves.md" },
+      { "7. Reuse codelists and concepts" = "curriculum/module-07-reuse.md" },
+      { "8. Mapping rules and proofs" = "curriculum/module-08-mapping-rules.md" },
+      { "9. Provenance" = "curriculum/module-09-provenance.md" },
+      { "10. Reproducible releases" = "curriculum/module-10-store.md" },
+    ] },
+    { "Tier 3: Applied practice" = [
+      { "11. Batches and registries" = "curriculum/module-11-batch-and-registry.md" },
+      { "12. Capstone" = "curriculum/module-12-capstone.md" },
+    ] },
+    { "Optional modules" = [
+      { "13. Search" = "curriculum/module-13-search.md" },
+      { "14. Untrusted files" = "curriculum/module-14-untrusted-files.md" },
+      { "15. Signing" = "curriculum/module-15-signing.md" },
+    ] },
+    { "Course resources" = [
+      "curriculum/cheat-sheet.md",
+      "curriculum/instructor-guide.md",
+      "curriculum/answer-keys.md",
+    ] },
+  ] },
+  { "Guide" = [
+    "guide/convert.md",
+    "guide/reference-metadata.md",
+    "guide/config.md",
+    "guide/reuse.md",
+    "guide/registries.md",
+    "guide/batch.md",
+    "guide/mapping-rules.md",
+    "guide/provenance.md",
+    "guide/store.md",
+    "guide/search.md",
+    "guide/untrusted-files.md",
+    "guide/sister-packages.md",
+  ] },
+  { "Concepts" = [
+    "concepts/ddi-l.md",
+    "concepts/sdmx.md",
+    "concepts/overlap.md",
+    "concepts/mapping.md",
+    "concepts/unece-report.md",
+    "concepts/dcat.md",
+  ] },
+  { "Reference" = [
+    "reference/cli.md",
+    "reference/configuration.md",
+    "reference/exit-codes.md",
+    { "Python API" = [
+      "reference/api/index.md",
+      "reference/api/convert.md",
+      "reference/api/reading.md",
+      "reference/api/backends.md",
+      "reference/api/canonical.md",
+      "reference/api/provenance.md",
+      "reference/api/store.md",
+      "reference/api/mapping.md",
+      "reference/api/metadata.md",
+      "reference/api/registry.md",
+      "reference/api/search.md",
+      "reference/api/operations.md",
+    ] },
+  ] },
+  { "About" = [
+    "about/release-notes.md",
+    "about/contributing.md",
+    "about/quality.md",
+    "about/security.md",
+    "about/design.md",
+  ] },
+]
+
+[project.theme]
+variant = "modern"
+custom_dir = "docs/overrides"
+language = "en"
+logo = "assets/logo.svg"
+favicon = "assets/favicon.svg"
+font.text = "Inter"
+font.code = "JetBrains Mono"
+features = [
+  "announce.dismiss",
+  "content.action.edit",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "search.share",
+  "search.suggest",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun-moon"
+toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to system preference"
+
+[project.extra]
+generator = false
+
+[[project.extra.alternate]]
+name = "English"
+link = "/ddi2sdmx/"
+lang = "en"
+
+[[project.extra.alternate]]
+name = "Français"
+link = "/ddi2sdmx/fr/"
+lang = "fr"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/pbisson44/ddi2sdmx"
+name = "GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/python"
+link = "https://pypi.org/project/ddi2sdmx/"
+name = "PyPI"
+
+# API reference from the docstrings; Language keeps this site's half of each.
+[project.plugins.mkdocstrings]
+custom_templates = "docs/overrides/mkdocstrings"
+locale = "en"
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "google"
+docstring_section_style = "table"
+show_source = false
+members_order = "source"
+show_root_heading = true
+show_root_full_path = true
+show_symbol_type_heading = true
+show_symbol_type_toc = true
+show_signature_annotations = true
+separate_signature = true
+signature_crossrefs = true
+line_length = 88
+merge_init_into_class = true
+summary = true
+filters = ["!^_"]
+heading_level = 2
+extensions = [
+  "scripts/griffe_docs.py:SphinxRoles",
+  { "scripts/griffe_docs.py:Language" = { language = "en" } },
+]
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+# Keep accents in heading anchors, as GitHub does, so links like
+# #entrée-ddi-codebook work both on GitHub and on the site.
+toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.emoji = { emoji_index = "zensical.extensions.emoji.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+# Release notes and the security policy come from the files at the root.
+pymdownx.snippets = { base_path = ["."], check_paths = true }
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true
+pymdownx.tilde = {}

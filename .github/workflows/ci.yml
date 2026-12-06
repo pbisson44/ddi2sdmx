@@ -1,0 +1,241 @@
+name: CI
+
+# Runs once per change: on pull requests, and on pushes to main after a
+# merge. Pushing to a branch with an open PR no longer runs CI twice.
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+# A new push to the same PR cancels the run still going for the old one.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every job runs on GitHub's ubuntu-latest, or on your own machine when
+# the repository variable CI_RUNNER names a self-hosted runner's label
+# (see "CI on your own runner" in the developer guide).
+jobs:
+  test:
+    name: "Test (Python ${{ matrix.python-version }})"
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Run the full gate (lint, types, markdown, Rust, tests, coverage)
+        run: bash scripts/check.sh -v --tb=short
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+          # Property tests: 400 examples each in CI, 40 locally.
+          HYPOTHESIS_PROFILE: ci
+
+      - name: Quality metrics (job summary)
+        if: always() && matrix.python-version == '3.13'
+        continue-on-error: true
+        run: uv run python scripts/quality_report.py >> "$GITHUB_STEP_SUMMARY"
+        env:
+          UV_PYTHON: ${{ matrix.python-version }}
+
+  python-reader:
+    name: "Test with the Python reader only"
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      # Everything must also work, identically, without ddi2sdmx-core.
+      - name: Run the full gate with DDI2SDMX_CORE=off
+        run: bash scripts/check.sh -v --tb=short
+        env:
+          UV_PYTHON: "3.14"
+          DDI2SDMX_CORE: "off"
+
+  free-threaded:
+    name: Free-threaded Python (${{ matrix.python-version }})
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.14t", "3.15t"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      # orjson has no free-threaded build: ddi2sdmx falls back to json.
+      - name: Install ddi2sdmx and the test tools
+        run: |
+          uv venv --python "$(command -v python)" .ft
+          uv pip install --python .ft . pytest==9.0.3 hypothesis==6.170.12 maturin==1.9.6
+
+      # abi3 does not cover free-threaded interpreters: build for this one.
+      - name: Build the Rust reader for ${{ matrix.python-version }}
+        run: |
+          .ft/bin/maturin build --release --locked -i .ft/bin/python \
+            --manifest-path rust/ddi2sdmx-core/Cargo.toml \
+            --no-default-features --features python --out dist-ft
+          uv pip install --python .ft dist-ft/*.whl
+
+      - name: Tests that matter without the GIL
+        run: >
+          .ft/bin/python -m pytest -p no:randomly
+          tests/test_batch.py tests/test_core.py tests/test_ranges.py
+          tests/test_json.py tests/test_writers.py tests/test_roundtrip.py
+
+      - name: Batch as installed (lxml turns the GIL back on, so processes)
+        run: .ft/bin/python scripts/free_threaded_check.py tests/data
+
+      - name: Batch on threads with the GIL forced off
+        run: .ft/bin/python -X gil=0 scripts/free_threaded_check.py tests/data --require-threads
+
+  build:
+    name: Build & check distribution
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    needs: [test]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install build tools
+        run: uv sync --locked --extra dev
+
+      - name: Build wheel and sdist
+        run: uv run hatch build
+
+      - name: Build the Rust reader's wheel
+        run: uv build --wheel --out-dir dist/ rust/ddi2sdmx-core
+
+      - name: Check distribution with twine
+        run: uv run twine check dist/*
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  smoke:
+    name: "Smoke test — installed wheel (Python ${{ matrix.python-version }})"
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    needs: [build]
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.14", "3.15"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Download the built wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Install the wheels into a clean venv
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl
+
+      - name: Run the installed command outside the source tree
+        working-directory: /tmp
+        env:
+          # Fail if the Rust reader was not installed with the wheel.
+          DDI2SDMX_CORE: "on"
+        run: |
+          set -e
+          /tmp/venv/bin/ddi2sdmx --version
+          /tmp/venv/bin/ddi2sdmx demo
+          /tmp/venv/bin/ddi2sdmx inspect "$GITHUB_WORKSPACE/tests/data/series_two_waves.xml"
+          /tmp/venv/bin/ddi2sdmx convert \
+            --physical "$GITHUB_WORKSPACE/tests/data/ddi33_instance.xml" \
+            --lang en --lang fr --dataflow --validate --output-sdmx ddi33.xml
+          /tmp/venv/bin/ddi2sdmx convert \
+            --physical "$GITHUB_WORKSPACE/tests/data/series_two_waves.xml" \
+            --physical-instance "Survey 2025" --validate --output-sdmx wave.xml
+
+  sdmxlib:
+    name: Cross-check with sdmxlib (informational)
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}
+    needs: [build]
+    # sdmxlib is pre-1.0 and changes often; a failure here is a signal to
+    # look at, not a reason to block a merge.
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Download the built wheel
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Install ddi2sdmx and a pinned sdmxlib
+        run: pip install dist/*.whl "sdmxlib==0.75.0"
+
+      - name: Convert the fixtures
+        run: |
+          set -e
+          mkdir -p out
+          ddi2sdmx demo
+          mv LFS_DSD.xml out/
+          for v in 31 32 33; do
+            ddi2sdmx convert --physical "tests/data/ddi${v}_instance.xml" \
+              --lang en --lang fr --dataflow --output-sdmx "out/ddi${v}.xml"
+          done
+
+      - name: Read every output with sdmxlib
+        run: python .github/scripts/sdmxlib_crosscheck.py out/*.xml

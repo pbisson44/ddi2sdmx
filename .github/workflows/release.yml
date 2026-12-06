@@ -1,0 +1,351 @@
+name: Release
+
+# Publishes the Rust reader ddi2sdmx-core and ddi2sdmx to PyPI, tags them,
+# and creates the GitHub Release, whose notes are the version's CHANGELOG
+# section.
+#
+# - Automatically, on a push to main: each package whose version has no tag
+#   yet is published. ddi2sdmx's version is in src/ddi2sdmx/_version.py
+#   (tag vX.Y.Z); ddi2sdmx-core's in rust/ddi2sdmx-core/Cargo.toml (tag
+#   core-vX.Y.Z). The Rust reader goes first: the fast extra pins it.
+# - By hand: push a tag vX.Y.Z or core-vX.Y.Z to publish that package alone.
+# - Dry run: Actions → Release → Run workflow publishes both to TestPyPI.
+#
+# scripts/release.py decides what to publish, and refuses a tag that does not
+# match its version, a version with no CHANGELOG section, or a fast extra
+# that pins an unpublished ddi2sdmx-core. A tag pushed with the workflow's own
+# token starts no other workflow, so the whole release runs here, in one run.
+#
+# One-time setup, on PyPI and TestPyPI, for each of ddi2sdmx and
+# ddi2sdmx-core: a trusted publisher naming this repository, this workflow
+# (release.yml) and the environment pypi (testpypi on TestPyPI).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*", "core-v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Releases run one at a time and are never cancelled: a second push to main
+# waits, then finds the tags the first one pushed.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Decide what to publish
+    # Only the public repository releases: PyPI's trusted publishers name it.
+    # A fork or a working copy skips every job.
+    if: github.repository == 'pbisson44/ddi2sdmx'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+      core_version: ${{ steps.plan.outputs.core_version }}
+      python: ${{ steps.plan.outputs.python }}
+      core: ${{ steps.plan.outputs.core }}
+      index: ${{ steps.plan.outputs.index }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Every tag, to see which versions are already published.
+          fetch-depth: 0
+
+      - name: Compare the versions with the tags
+        id: plan
+        run: python3 scripts/release.py plan "$GITHUB_EVENT_NAME" "$GITHUB_REF" >> "$GITHUB_OUTPUT"
+
+  gate:
+    name: Test, and build ddi2sdmx
+    needs: [plan]
+    if: needs.plan.outputs.python == 'true' || needs.plan.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Signed build provenance (SLSA) and SBOM attestations.
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Date the files by the last commit (reproducible builds)
+        run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Run the full gate (includes cargo fmt, clippy and tests)
+        run: bash scripts/check.sh
+        env:
+          UV_PYTHON: "3.11"
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Check distribution with twine
+        run: uv run twine check dist/*
+
+      - name: Check a second build gives the same files
+        run: bash scripts/reproducible_build.sh
+
+      - name: Software bill of materials (CycloneDX)
+        run: |
+          uv venv --quiet .sbom-env
+          uv pip install --quiet --python .sbom-env dist/*.whl
+          mkdir -p sbom
+          uvx --from cyclonedx-bom==7.6.0 cyclonedx-py environment \
+            --of JSON -o "sbom/$(basename dist/*.whl .whl).cdx.json" .sbom-env
+
+      - name: Attest build provenance (SLSA)
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*
+
+      - name: Attest the SBOM
+        uses: actions/attest-sbom@v2
+        with:
+          subject-path: dist/*.whl
+          sbom-path: sbom/*.cdx.json
+
+      - name: Upload the SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom/
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  # The Rust reader: one abi3 wheel per platform serves every Python from 3.11
+  # on; the free-threaded 3.14t and 3.15t each get their own wheel.
+  core-wheels:
+    name: "ddi2sdmx-core wheel (${{ matrix.os }}, ${{ matrix.target }})"
+    needs: [plan, gate]
+    if: needs.plan.outputs.core == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64, manylinux: auto }
+          - { os: ubuntu-latest, target: aarch64, manylinux: auto }
+          - { os: ubuntu-latest, target: x86_64, manylinux: musllinux_1_2 }
+          - { os: macos-latest, target: x86_64, manylinux: "" }
+          - { os: macos-latest, target: aarch64, manylinux: "" }
+          - { os: windows-latest, target: x64, manylinux: "" }
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Date the files by the last commit (reproducible builds)
+        shell: bash
+        run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+
+      - name: Build the wheel
+        uses: PyO3/maturin-action@v1
+        env:
+          # Paths of the build machine must not end up in the binary.
+          RUSTFLAGS: --remap-path-prefix=${{ github.workspace }}=.
+        with:
+          working-directory: rust/ddi2sdmx-core
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --locked --out dist
+          # The same sources give the same wheel.
+          sccache: false
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-${{ matrix.os }}-${{ matrix.target }}-${{ matrix.manylinux }}
+          path: rust/ddi2sdmx-core/dist/
+
+  core-free-threaded:
+    name: "ddi2sdmx-core wheel for free-threaded Python ${{ matrix.python }} (${{ matrix.os }})"
+    needs: [plan, gate]
+    if: needs.plan.outputs.core == 'true'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.14t", "3.15t"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # abi3 does not cover free-threaded Pythons: PyO3 builds a wheel for
+      # each such interpreter instead. The module declares gil_used = false.
+      - name: Build the wheel
+        uses: PyO3/maturin-action@v1
+        with:
+          working-directory: rust/ddi2sdmx-core
+          manylinux: auto
+          args: --release --locked --out dist -i python${{ matrix.python }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-free-threaded-${{ matrix.os }}-${{ matrix.python }}
+          path: rust/ddi2sdmx-core/dist/
+
+  core-sdist:
+    name: ddi2sdmx-core source distribution
+    needs: [plan, gate]
+    if: needs.plan.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the sdist
+        uses: PyO3/maturin-action@v1
+        with:
+          working-directory: rust/ddi2sdmx-core
+          command: sdist
+          args: --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheels-sdist
+          path: rust/ddi2sdmx-core/dist/
+
+  publish-core:
+    name: Publish ddi2sdmx-core to ${{ needs.plan.outputs.index }}
+    needs: [plan, core-wheels, core-free-threaded, core-sdist]
+    if: needs.plan.outputs.core == 'true'
+    runs-on: ubuntu-latest
+    environment: ${{ needs.plan.outputs.index }}
+    permissions:
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wheels-*
+          merge-multiple: true
+          path: dist/
+
+      # Each wheel also carries maturin's CycloneDX SBOM of the Rust crates
+      # (.dist-info/sboms/).
+      - name: Attest build provenance (SLSA)
+        if: needs.plan.outputs.index == 'pypi'
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/*
+
+      # A version is uploaded once: skip-existing lets a failed release be
+      # run again, and a dry run be repeated for the same version.
+      - name: Publish to PyPI
+        if: needs.plan.outputs.index == 'pypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          attestations: true
+          skip-existing: true
+
+      - name: Publish to TestPyPI
+        if: needs.plan.outputs.index == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          attestations: true
+          skip-existing: true
+
+  tag-core:
+    name: Tag ddi2sdmx-core
+    needs: [plan, publish-core]
+    if: >-
+      always() && needs.publish-core.result == 'success'
+      && needs.plan.outputs.index == 'pypi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Push the tag
+        env:
+          TAG: core-v${{ needs.plan.outputs.core_version }}
+        run: bash .github/scripts/push_tag.sh "$TAG"
+
+  publish:
+    name: Publish ddi2sdmx to ${{ needs.plan.outputs.index }}
+    needs: [plan, gate, publish-core]
+    # When the Rust reader is part of the release, it must be on the index
+    # first: the fast extra pins its version.
+    if: >-
+      always() && needs.plan.outputs.python == 'true' && needs.gate.result == 'success'
+      && (needs.plan.outputs.core != 'true' || needs.publish-core.result == 'success')
+    runs-on: ubuntu-latest
+    environment: ${{ needs.plan.outputs.index }}
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        if: needs.plan.outputs.index == 'pypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # Signed, verifiable record of which workflow built the files.
+          attestations: true
+          skip-existing: true
+
+      - name: Publish to TestPyPI
+        if: needs.plan.outputs.index == 'testpypi'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          attestations: true
+          skip-existing: true
+
+  github-release:
+    name: Tag ddi2sdmx and create the GitHub Release
+    needs: [plan, publish]
+    if: >-
+      always() && needs.publish.result == 'success'
+      && needs.plan.outputs.index == 'pypi' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # A pushed tag vX.Y.Z is already there; a push to main tags its commit.
+      - name: Push the tag
+        env:
+          TAG: v${{ needs.plan.outputs.version }}
+        run: bash .github/scripts/push_tag.sh "$TAG"
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.plan.outputs.version }}
+        run: |
+          set -euo pipefail
+          python3 scripts/release.py notes "$VERSION" "$GITHUB_REPOSITORY" > release-notes.md
+          # A release run again updates its notes rather than failing.
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            gh release edit "v$VERSION" --notes-file release-notes.md
+          else
+            gh release create "v$VERSION" --verify-tag \
+              --title "ddi2sdmx $VERSION" --notes-file release-notes.md
+          fi

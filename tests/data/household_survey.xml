@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.3 FragmentInstance: one wave (PhysicalInstance)
+     of a household survey with SEX, AGE, REGION and INCOME, labelled in
+     English and French. The documentation runs its examples on it as
+     my_survey.xml. Valid against the official DDI-L 3.3 schema. -->
+<FragmentInstance xmlns="ddi:instance:3_3" xmlns:r="ddi:reusable:3_3"
+    xmlns:l="ddi:logicalproduct:3_3" xmlns:pi="ddi:physicalinstance:3_3">
+  <TopLevelReference><r:Agency>ca.example</r:Agency><r:ID>pi-hs-2025</r:ID><r:Version>1</r:Version><r:TypeOfObject>PhysicalInstance</r:TypeOfObject></TopLevelReference>
+  <Fragment>
+    <pi:PhysicalInstance><r:Agency>ca.example</r:Agency><r:ID>pi-hs-2025</r:ID><r:Version>1</r:Version><r:Citation><r:Title><r:String xml:lang="en">Household Survey 2025</r:String><r:String xml:lang="fr">Enquête sur les ménages 2025</r:String></r:Title></r:Citation><r:DataRelationshipReference><r:Agency>ca.example</r:Agency><r:ID>dr-hs-2025</r:ID><r:Version>1</r:Version><r:TypeOfObject>DataRelationship</r:TypeOfObject></r:DataRelationshipReference></pi:PhysicalInstance>
+  </Fragment>
+  <Fragment>
+    <l:DataRelationship><r:Agency>ca.example</r:Agency><r:ID>dr-hs-2025</r:ID><r:Version>1</r:Version><l:LogicalRecord><r:Agency>ca.example</r:Agency><r:ID>lr-hs-2025</r:ID><r:Version>1</r:Version><l:VariablesInRecord><l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-sex</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference><l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-age</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference><l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-region</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference><l:VariableUsedReference><r:Agency>ca.example</r:Agency><r:ID>v-income</r:ID><r:Version>1</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference></l:VariablesInRecord></l:LogicalRecord></l:DataRelationship>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-m</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">Male</r:Content><r:Content xml:lang="fr">Homme</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-f</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">Female</r:Content><r:Content xml:lang="fr">Femme</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-n</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">North</r:Content><r:Content xml:lang="fr">Nord</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-s</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">South</r:Content><r:Content xml:lang="fr">Sud</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-e</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">East</r:Content><r:Content xml:lang="fr">Est</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ca.example</r:Agency><r:ID>cat-w</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">West</r:Content><r:Content xml:lang="fr">Ouest</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:CodeList><r:Agency>ca.example</r:Agency><r:ID>cl-sex</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">Sex</r:Content><r:Content xml:lang="fr">Sexe</r:Content></r:Label><l:Code><r:Agency>ca.example</r:Agency><r:ID>c-m</r:ID><r:Version>1</r:Version><r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-m</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>1</r:Value></l:Code><l:Code><r:Agency>ca.example</r:Agency><r:ID>c-f</r:ID><r:Version>1</r:Version><r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-f</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>2</r:Value></l:Code></l:CodeList>
+  </Fragment>
+  <Fragment>
+    <l:CodeList><r:Agency>ca.example</r:Agency><r:ID>cl-region</r:ID><r:Version>1</r:Version><r:Label><r:Content xml:lang="en">Region</r:Content><r:Content xml:lang="fr">Région</r:Content></r:Label><l:Code><r:Agency>ca.example</r:Agency><r:ID>c-n</r:ID><r:Version>1</r:Version><r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-n</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>N</r:Value></l:Code><l:Code><r:Agency>ca.example</r:Agency><r:ID>c-s</r:ID><r:Version>1</r:Version><r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-s</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>S</r:Value></l:Code><l:Code><r:Agency>ca.example</r:Agency><r:ID>c-e</r:ID><r:Version>1</r:Version><r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-e</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>E</r:Value></l:Code><l:Code><r:Agency>ca.example</r:Agency><r:ID>c-w</r:ID><r:Version>1</r:Version><r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-w</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>W</r:Value></l:Code></l:CodeList>
+  </Fragment>
+  <Fragment>
+    <l:Variable><r:Agency>ca.example</r:Agency><r:ID>v-sex</r:ID><r:Version>1</r:Version><l:VariableName><r:String>SEX</r:String></l:VariableName><r:Label><r:Content xml:lang="en">Sex of person</r:Content><r:Content xml:lang="fr">Sexe de la personne</r:Content></r:Label><l:VariableRepresentation><r:CodeRepresentation><r:CodeListReference><r:Agency>ca.example</r:Agency><r:ID>cl-sex</r:ID><r:Version>1</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference></r:CodeRepresentation></l:VariableRepresentation></l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable><r:Agency>ca.example</r:Agency><r:ID>v-age</r:ID><r:Version>1</r:Version><l:VariableName><r:String>AGE</r:String></l:VariableName><r:Label><r:Content xml:lang="en">Age in years</r:Content><r:Content xml:lang="fr">Âge en années</r:Content></r:Label><l:VariableRepresentation><r:NumericRepresentation><r:NumericTypeCode>Integer</r:NumericTypeCode></r:NumericRepresentation></l:VariableRepresentation></l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable><r:Agency>ca.example</r:Agency><r:ID>v-region</r:ID><r:Version>1</r:Version><l:VariableName><r:String>REGION</r:String></l:VariableName><r:Label><r:Content xml:lang="en">Region of residence</r:Content><r:Content xml:lang="fr">Région de résidence</r:Content></r:Label><l:VariableRepresentation><r:CodeRepresentation><r:CodeListReference><r:Agency>ca.example</r:Agency><r:ID>cl-region</r:ID><r:Version>1</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference></r:CodeRepresentation></l:VariableRepresentation></l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable><r:Agency>ca.example</r:Agency><r:ID>v-income</r:ID><r:Version>1</r:Version><l:VariableName><r:String>INCOME</r:String></l:VariableName><r:Label><r:Content xml:lang="en">Total household income</r:Content><r:Content xml:lang="fr">Revenu total du ménage</r:Content></r:Label><l:VariableRepresentation><r:NumericRepresentation><r:NumericTypeCode>Decimal</r:NumericTypeCode></r:NumericRepresentation></l:VariableRepresentation></l:Variable>
+  </Fragment>
+</FragmentInstance>

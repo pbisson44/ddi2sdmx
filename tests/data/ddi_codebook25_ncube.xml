@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Codebook 2.5 file with two aggregate tables (nCube).
+     Valid against the official DDI-Codebook 2.5 schema. -->
+<codeBook xmlns="ddi:codebook:2_5" version="2.5" ID="CB-POP" xml:lang="en">
+  <stdyDscr>
+    <citation>
+      <titlStmt>
+        <titl>Population estimates</titl>
+        <parTitl xml:lang="fr">Estimations de la population</parTitl>
+        <IDNo agency="ca.example">POP-2025</IDNo>
+      </titlStmt>
+    </citation>
+  </stdyDscr>
+  <dataDscr>
+    <var ID="V_SEX" name="SEX" intrvl="discrete">
+      <labl>Sex</labl>
+      <labl xml:lang="fr">Sexe</labl>
+      <catgry><catValu>1</catValu><labl>Male</labl><labl xml:lang="fr">Homme</labl></catgry>
+      <catgry><catValu>2</catValu><labl>Female</labl><labl xml:lang="fr">Femme</labl></catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V_REGION" name="REGION" intrvl="discrete">
+      <labl>Region</labl>
+      <labl xml:lang="fr">Région</labl>
+      <catgry><catValu>N</catValu><labl>North</labl><labl xml:lang="fr">Nord</labl></catgry>
+      <catgry><catValu>S</catValu><labl>South</labl><labl xml:lang="fr">Sud</labl></catgry>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V_YEAR" name="REF_YEAR" intrvl="discrete" temporal="Y">
+      <labl>Reference year</labl>
+      <labl xml:lang="fr">Année de référence</labl>
+      <varFormat type="character" schema="other" category="date"/>
+    </var>
+    <var ID="V_POP" name="POP" intrvl="contin">
+      <labl>Population</labl>
+      <labl xml:lang="fr">Population</labl>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V_AGE" name="MEAN_AGE" intrvl="contin">
+      <labl>Mean age</labl>
+      <labl xml:lang="fr">Âge moyen</labl>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <nCube ID="NC_POP" name="POP_SEX_REGION">
+      <labl>Population by sex and region</labl>
+      <labl xml:lang="fr">Population selon le sexe et la région</labl>
+      <dmns rank="2" varRef="V_REGION"/>
+      <dmns rank="1" varRef="V_SEX"/>
+      <dmns rank="3" varRef="V_YEAR"/>
+      <measure varRef="V_POP" aggrMeth="sum" measUnit="persons" scale="thousands"/>
+    </nCube>
+    <nCube ID="NC_AGE" name="AGE_SEX">
+      <labl>Mean age by sex</labl>
+      <labl xml:lang="fr">Âge moyen selon le sexe</labl>
+      <dmns varRef="V_SEX"/>
+      <measure varRef="V_AGE" aggrMeth="average" measUnit="years"/>
+    </nCube>
+  </dataDscr>
+</codeBook>

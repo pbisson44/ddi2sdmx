@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.3 questionnaire for the Labour Force Survey
+     demo: the QuestionItems that the variables of LFS.xml refer to.
+     Valid against the official DDI-L 3.3 schema. -->
+<FragmentInstance xmlns="ddi:instance:3_3"
+    xmlns:r="ddi:reusable:3_3"
+    xmlns:d="ddi:datacollection:3_3">
+  <TopLevelReference><r:Agency>ie.cso</r:Agency><r:ID>Q_EMPSTAT</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></TopLevelReference>
+  <TopLevelReference><r:Agency>ie.cso</r:Agency><r:ID>Q_SEX</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></TopLevelReference>
+  <TopLevelReference><r:Agency>ie.cso</r:Agency><r:ID>Q_AGE</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></TopLevelReference>
+
+  <!-- QuestionItems -->
+  <Fragment>
+    <d:QuestionItem>
+      <r:Agency>ie.cso</r:Agency><r:ID>Q_EMPSTAT</r:ID><r:Version>1.0.0</r:Version>
+      <d:QuestionText>
+        <d:LiteralText>
+          <d:Text xml:lang="en">What is your current employment status? Are you employed, unemployed and looking for work, or not in the labour force?</d:Text>
+        </d:LiteralText>
+      </d:QuestionText>
+    </d:QuestionItem>
+  </Fragment>
+  <Fragment>
+    <d:QuestionItem>
+      <r:Agency>ie.cso</r:Agency><r:ID>Q_SEX</r:ID><r:Version>1.0.0</r:Version>
+      <d:QuestionText>
+        <d:LiteralText>
+          <d:Text xml:lang="en">What is your sex? Male or Female.</d:Text>
+        </d:LiteralText>
+      </d:QuestionText>
+    </d:QuestionItem>
+  </Fragment>
+  <Fragment>
+    <d:QuestionItem>
+      <r:Agency>ie.cso</r:Agency><r:ID>Q_AGE</r:ID><r:Version>1.0.0</r:Version>
+      <d:QuestionText>
+        <d:LiteralText>
+          <d:Text xml:lang="en">How old are you? Please give your age in completed years.</d:Text>
+        </d:LiteralText>
+      </d:QuestionText>
+    </d:QuestionItem>
+  </Fragment>
+</FragmentInstance>

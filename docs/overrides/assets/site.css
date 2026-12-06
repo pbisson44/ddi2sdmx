@@ -1,0 +1,298 @@
+/* ddi2sdmx documentation: brand colours, landing page, terminal.
+   Shared by the English and French sites (zensical.toml, zensical.fr.toml). */
+
+/* ---- Brand colours (contrast checked: AA on white and on slate) ---------- */
+
+:root,
+[data-md-color-scheme="default"] {
+  --brand-teal: #0f766e;
+  --brand-indigo: #4f46e5;
+  --brand-gradient: linear-gradient(135deg, #14b8a6 0%, #4f46e5 100%);
+  --md-primary-fg-color: #0f766e;
+  --md-primary-fg-color--light: #14b8a6;
+  --md-primary-fg-color--dark: #115e59;
+  --md-accent-fg-color: #4f46e5;
+  --md-accent-fg-color--transparent: rgb(79 70 229 / 10%);
+  --md-typeset-a-color: #0f766e;
+  --hero-glow: rgb(20 184 166 / 14%);
+  --card-border: rgb(15 23 42 / 10%);
+  --term-bg: #0f172a;
+  --term-fg: #e2e8f0;
+}
+
+[data-md-color-scheme="slate"] {
+  --brand-teal: #2dd4bf;
+  --brand-indigo: #a5b4fc;
+  --md-primary-fg-color: #2dd4bf;
+  --md-primary-fg-color--light: #5eead4;
+  --md-primary-fg-color--dark: #14b8a6;
+  --md-accent-fg-color: #a5b4fc;
+  --md-accent-fg-color--transparent: rgb(165 180 252 / 12%);
+  --md-typeset-a-color: #2dd4bf;
+  --hero-glow: rgb(45 212 191 / 10%);
+  --card-border: rgb(226 232 240 / 12%);
+  --term-bg: #020617;
+}
+
+/* Keyboard focus is always visible. */
+:focus-visible {
+  outline: 2px solid var(--md-accent-fg-color);
+  outline-offset: 2px;
+}
+
+/* ---- Announcement bar ---------------------------------------------------- */
+
+.md-banner {
+  background: var(--brand-gradient);
+  color: #fff;
+}
+
+.md-banner a,
+.md-banner a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.md-banner .md-banner__inner {
+  font-size: 0.7rem;
+  margin: 0.5rem auto;
+  text-align: center;
+}
+
+/* ---- Landing page --------------------------------------------------------- */
+
+.hero {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -3rem 0 0;
+  background: radial-gradient(70% 80% at 50% 0%, var(--hero-glow), transparent 75%);
+  z-index: -1;
+}
+
+.md-typeset .hero__logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 0.6rem;
+  filter: drop-shadow(0 10px 24px rgb(79 70 229 / 25%));
+}
+
+.md-typeset .hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.6rem;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .hero h1 {
+  background: linear-gradient(135deg, #5eead4 0%, #a5b4fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.md-typeset .hero .headerlink {
+  display: none;
+}
+
+.md-typeset .hero__tagline {
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  line-height: 1.5;
+  max-width: 38rem;
+  margin: 0 auto 1.2rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.md-typeset .hero__actions .md-button {
+  margin: 0;
+  border-radius: 999px;
+  padding: 0.6em 1.6em;
+}
+
+.md-typeset .hero__actions .md-button--primary {
+  background: var(--brand-gradient);
+  border: none;
+  color: #fff;
+}
+
+.md-typeset .hero__actions .md-button--primary:hover {
+  filter: brightness(1.08);
+}
+
+.md-typeset .hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+}
+
+.md-typeset .hero__badges img {
+  height: 20px;
+}
+
+.md-typeset .section-title {
+  text-align: center;
+  margin-top: 2.6rem;
+}
+
+.md-typeset .section-lead {
+  text-align: center;
+  max-width: 36rem;
+  margin: -0.4rem auto 1.4rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Feature cards: lift on hover, brand-coloured icons; four across when wide. */
+@media screen and (min-width: 76.25em) {
+  .md-typeset .grid.cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.md-typeset .grid.cards > ul > li {
+  border: 1px solid var(--card-border);
+  border-radius: 0.8rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.md-typeset .grid.cards > ul > li:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 8%);
+}
+
+.md-typeset .grid.cards .lg {
+  color: var(--md-primary-fg-color);
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  margin: 0.5rem 0;
+}
+
+/* ---- Animated terminal ---------------------------------------------------- */
+
+.md-typeset .terminal {
+  max-width: 40rem;
+  margin: 1.2rem auto 1.6rem;
+  border-radius: 0.7rem;
+  background: var(--term-bg);
+  color: var(--term-fg);
+  box-shadow: 0 18px 40px rgb(15 23 42 / 22%);
+  overflow: hidden;
+  font-family: var(--md-code-font-family, ui-monospace, monospace);
+  font-size: 0.72rem;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.md-typeset .terminal__bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  background: rgb(255 255 255 / 6%);
+}
+
+.md-typeset .terminal__bar span {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: #f87171;
+}
+
+.md-typeset .terminal__bar span:nth-child(2) { background: #fbbf24; }
+.md-typeset .terminal__bar span:nth-child(3) { background: #34d399; }
+
+.md-typeset .terminal__body {
+  padding: 0.8rem 1.1rem 1rem;
+  min-height: 15rem;
+  overflow-x: auto;
+}
+
+.md-typeset .terminal__body [data-ty] {
+  display: block;
+  margin: 0;
+  min-height: 1.7em;
+  white-space: pre;
+}
+
+.md-typeset .terminal__body [data-ty][hidden] {
+  display: none;
+}
+
+.md-typeset .terminal__body [data-ty="input"]::before {
+  content: "$ ";
+  color: #5eead4;
+}
+
+.md-typeset .terminal__body [data-ty="output"] {
+  color: #94a3b8;
+}
+
+.md-typeset .terminal__body [data-ty="ok"] {
+  color: #34d399;
+}
+
+.md-typeset .terminal__body .cursor::after {
+  content: "▋";
+  animation: blink 1s steps(1) infinite;
+  color: #5eead4;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .grid.cards > ul > li { transition: none; }
+  .md-typeset .grid.cards > ul > li:hover { transform: none; }
+  .md-typeset .terminal__body .cursor::after { animation: none; }
+}
+
+/* ---- API reference ----------------------------------------------------------- */
+
+.md-typeset .doc-heading code {
+  font-weight: 600;
+}
+
+.md-typeset .doc-symbol {
+  border-radius: 0.3rem;
+}
+
+/* No "edit this page" button over the landing page's hero. */
+.md-content:has(.hero) .md-content__button {
+  display: none;
+}
+
+/* Code-annotation tooltips are laid out off-screen until opened; keep them
+   from widening the page on phones. clip, unlike hidden, keeps sticky headers. */
+body {
+  overflow-x: clip;
+}
+
+/* Tables of IDs (the reference metadata attributes): an ID stays whole; the
+   paths beside it may wrap. */
+.md-typeset .id-table td:first-child {
+  white-space: nowrap;
+}
+
+.md-typeset .id-table td:first-child code {
+  word-break: normal;
+  overflow-wrap: normal;
+}

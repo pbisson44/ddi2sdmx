@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 650" width="725" height="650" role="img" aria-labelledby="title desc" xml:space="preserve">
+  <title id="title">ddi2sdmx inspect et convert sur l'exemple de l'Enquête sur la population active</title>
+  <desc id="desc">Une fenêtre de terminal. ddi2sdmx inspect liste la vague et les cinq variables de LFS.xml. ddi2sdmx convert écrit ensuite une DSD dont les dimensions sont SEX et REGION, la valide et affiche un résumé.</desc>
+  <style>text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;fill:#cbd5e1;white-space:pre}.p{fill:#5eead4}.c{fill:#f8fafc;font-weight:600}.ok{fill:#86efac}.h{fill:#93c5fd}</style>
+  <rect width="725" height="650" rx="10" fill="#0f172a"/>
+  <path d="M0 10a10 10 0 0 1 10-10h705a10 10 0 0 1 10 10v24h-725z" fill="#1e293b"/>
+  <circle cx="20" cy="17" r="6" fill="#ef4444"/><circle cx="40" cy="17" r="6" fill="#f59e0b"/><circle cx="60" cy="17" r="6" fill="#22c55e"/>
+  <text x="362.5" y="22" text-anchor="middle" style="fill:#94a3b8;font-size:13px">ddi2sdmx</text>
+  <text x="18" y="66"><tspan class="p">$</tspan> <tspan class="c">ddi2sdmx inspect LFS.xml</tspan></text>
+  <text x="18" y="86">File      : LFS.xml (DDI-L 3.3)</text>
+  <text x="18" y="106">Agency    : ie.cso</text>
+  <text x="18" y="126">Variables : 5</text>
+  <text x="18" y="146"></text>
+  <text x="18" y="166"><tspan class="h">Waves (1) — use with --physical-instance</tspan></text>
+  <text x="18" y="186">  ID                                        VARS  LABEL</text>
+  <text x="18" y="206">  PI_LFS_2020                                  5  Ireland Labour Force Survey 2020</text>
+  <text x="18" y="226"></text>
+  <text x="18" y="246"><tspan class="h">Components (5, 4 dimensions by default) — use NAME with --dimension</tspan></text>
+  <text x="18" y="266">  ROLE      NAME                         TYPE     CODES MERGED  LABEL</text>
+  <text x="18" y="286">  dim       Employment Status            Code         3      1  Employment Status</text>
+  <text x="18" y="306">  dim       Sex                          Code         2      1  Sex</text>
+  <text x="18" y="326">  attr      Age                          Numeric      -      1  Age</text>
+  <text x="18" y="346">  dim       Region                       Code         8      1  Region</text>
+  <text x="18" y="366">  dim       Education Level              Code         5      1  Education Level</text>
+  <text x="18" y="386"></text>
+  <text x="18" y="406"><tspan class="p">$</tspan> <tspan class="c">ddi2sdmx convert --physical LFS.xml --questionnaire Ireland_LabourSurvey.xml \</tspan></text>
+  <text x="18" y="426"><tspan class="c">    --agency IE_CSO --dimension SEX --dimension REGION \</tspan></text>
+  <text x="18" y="446"><tspan class="c">    --validate --output-sdmx LFS_DSD.xml</tspan></text>
+  <text x="18" y="466"><tspan class="ok">SDMX validation passed.</tspan></text>
+  <text x="18" y="486"></text>
+  <text x="18" y="506"><tspan class="h">--- Conversion summary ---</tspan></text>
+  <text x="18" y="526">Input          : DDI-L 3.3</text>
+  <text x="18" y="546">Variables      : 5</text>
+  <text x="18" y="566">Codelists      : 4</text>
+  <text x="18" y="586">Dimensions     : 2</text>
+  <text x="18" y="606">Attributes     : 3</text>
+  <text x="18" y="626">Questions linked: 3</text>
+</svg>

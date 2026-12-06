@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DDIInstance xmlns="ddi:instance:3_3" xmlns:d="ddi:datacollection:3_3" xmlns:l="ddi:logicalproduct:3_3" xmlns:pi="ddi:physicalinstance:3_3" xmlns:r="ddi:reusable:3_3" xmlns:s="ddi:studyunit:3_3">
+  <r:Agency>example.org</r:Agency>
+  <r:ID>ba14d3f0-763d-4c68-995a-6facb13234df</r:ID>
+  <r:Version>1</r:Version>
+  <r:Citation>
+    <r:Title>
+      <r:String xml:lang="en">Pet survey</r:String>
+    </r:Title>
+  </r:Citation>
+  <s:StudyUnit>
+    <r:Agency>example.org</r:Agency>
+    <r:ID>a53f8d43-a086-4acb-a86c-4b672f119e05</r:ID>
+    <r:Version>1</r:Version>
+    <r:Citation>
+      <r:Title>
+        <r:String xml:lang="en">Pet survey</r:String>
+      </r:Title>
+    </r:Citation>
+    <r:Abstract>
+      <r:Content xml:lang="en">Pet survey</r:Content>
+    </r:Abstract>
+    <d:DataCollection>
+      <r:Agency>example.org</r:Agency>
+      <r:ID>6ce6d4d9-28f1-4b94-aaf8-6937045ad86b</r:ID>
+      <r:Version>1</r:Version>
+      <r:Label>
+        <r:Content xml:lang="en">Data collection</r:Content>
+      </r:Label>
+      <d:QuestionScheme>
+        <r:Agency>example.org</r:Agency>
+        <r:ID>2de2e017-f050-59ca-aa86-426f8701de96</r:ID>
+        <r:Version>1</r:Version>
+        <r:Label>
+          <r:Content xml:lang="en">Question scheme</r:Content>
+        </r:Label>
+        <d:QuestionItem>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>802dfd14-a67e-4971-8e69-dd13616d076d</r:ID>
+          <r:Version>1</r:Version>
+          <r:Label>
+            <r:Content xml:lang="en">Region question</r:Content>
+          </r:Label>
+          <d:QuestionText>
+            <d:LiteralText>
+              <d:Text xml:lang="en" isPlainText="true">Where do you live?</d:Text>
+            </d:LiteralText>
+          </d:QuestionText>
+        </d:QuestionItem>
+        <d:QuestionItem>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>665be58c-b00d-4fa1-9262-cfe34bd3c207</r:ID>
+          <r:Version>1</r:Version>
+          <r:Label>
+            <r:Content xml:lang="en">Pet count question</r:Content>
+          </r:Label>
+          <d:QuestionText>
+            <d:LiteralText>
+              <d:Text xml:lang="en" isPlainText="true">How many pets live in your home?</d:Text>
+            </d:LiteralText>
+          </d:QuestionText>
+        </d:QuestionItem>
+      </d:QuestionScheme>
+    </d:DataCollection>
+    <l:LogicalProduct>
+      <r:Agency>example.org</r:Agency>
+      <r:ID>1135f8ee-2290-4bcc-9255-d93b9b42cbcd</r:ID>
+      <r:Version>1</r:Version>
+      <r:Label>
+        <r:Content xml:lang="en">Logical product</r:Content>
+      </r:Label>
+      <l:CategoryScheme>
+        <r:Agency>example.org</r:Agency>
+        <r:ID>d6274816-7cbd-5b07-aa6b-f168e0c82e87</r:ID>
+        <r:Version>1</r:Version>
+        <r:Label>
+          <r:Content xml:lang="en">Category scheme</r:Content>
+        </r:Label>
+        <l:Category>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>7be19a73-f0f4-41e2-940e-8778f5311fb7</r:ID>
+          <r:Version>1</r:Version>
+          <l:CategoryName>
+            <r:String xml:lang="en">North</r:String>
+          </l:CategoryName>
+          <r:Label>
+            <r:Content xml:lang="en">North</r:Content>
+          </r:Label>
+        </l:Category>
+        <l:Category>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>4f6b8728-de97-4875-acef-eba9ed03ed7d</r:ID>
+          <r:Version>1</r:Version>
+          <l:CategoryName>
+            <r:String xml:lang="en">South</r:String>
+          </l:CategoryName>
+          <r:Label>
+            <r:Content xml:lang="en">South</r:Content>
+          </r:Label>
+        </l:Category>
+      </l:CategoryScheme>
+      <l:CodeListScheme>
+        <r:Agency>example.org</r:Agency>
+        <r:ID>1665952f-e6d1-5113-9b04-11d51ec7cdf6</r:ID>
+        <r:Version>1</r:Version>
+        <r:Label>
+          <r:Content xml:lang="en">Code list scheme</r:Content>
+        </r:Label>
+        <l:CodeList>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>e0bea127-ddd6-4529-a3c0-281fcda59ddb</r:ID>
+          <r:Version>1</r:Version>
+          <l:CodeListName>
+            <r:String xml:lang="en">Region codes</r:String>
+          </l:CodeListName>
+          <r:Label>
+            <r:Content xml:lang="en">Region codes</r:Content>
+          </r:Label>
+          <l:Code>
+            <r:Agency>example.org</r:Agency>
+            <r:ID>85602d96-9aed-47f0-9ff8-dd7c7e0e2692</r:ID>
+            <r:Version>1</r:Version>
+            <r:CategoryReference>
+              <r:URN>urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1</r:URN>
+              <r:Agency>example.org</r:Agency>
+              <r:ID>7be19a73-f0f4-41e2-940e-8778f5311fb7</r:ID>
+              <r:Version>1</r:Version>
+              <r:TypeOfObject>Category</r:TypeOfObject>
+            </r:CategoryReference>
+            <r:Value>1</r:Value>
+          </l:Code>
+          <l:Code>
+            <r:Agency>example.org</r:Agency>
+            <r:ID>ee22992f-849a-4889-8517-d6f510fa6d9b</r:ID>
+            <r:Version>1</r:Version>
+            <r:CategoryReference>
+              <r:URN>urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1</r:URN>
+              <r:Agency>example.org</r:Agency>
+              <r:ID>4f6b8728-de97-4875-acef-eba9ed03ed7d</r:ID>
+              <r:Version>1</r:Version>
+              <r:TypeOfObject>Category</r:TypeOfObject>
+            </r:CategoryReference>
+            <r:Value>2</r:Value>
+          </l:Code>
+        </l:CodeList>
+      </l:CodeListScheme>
+      <l:VariableScheme>
+        <r:Agency>example.org</r:Agency>
+        <r:ID>09af4e87-8408-54d5-9e7f-19bb50015ae9</r:ID>
+        <r:Version>1</r:Version>
+        <r:Label>
+          <r:Content xml:lang="en">Variable scheme</r:Content>
+        </r:Label>
+        <l:Variable>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>71ca96b9-8911-4389-9c35-48b1efcf8341</r:ID>
+          <r:Version>1</r:Version>
+          <l:VariableName>
+            <r:String xml:lang="en">REGION</r:String>
+          </l:VariableName>
+          <r:Label>
+            <r:Content xml:lang="en">Region</r:Content>
+          </r:Label>
+          <r:QuestionReference>
+            <r:URN>urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1</r:URN>
+            <r:Agency>example.org</r:Agency>
+            <r:ID>802dfd14-a67e-4971-8e69-dd13616d076d</r:ID>
+            <r:Version>1</r:Version>
+            <r:TypeOfObject>QuestionItem</r:TypeOfObject>
+          </r:QuestionReference>
+          <l:VariableRepresentation>
+            <r:CodeRepresentation>
+              <r:CodeListReference>
+                <r:URN>urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1</r:URN>
+                <r:Agency>example.org</r:Agency>
+                <r:ID>e0bea127-ddd6-4529-a3c0-281fcda59ddb</r:ID>
+                <r:Version>1</r:Version>
+                <r:TypeOfObject>CodeList</r:TypeOfObject>
+              </r:CodeListReference>
+            </r:CodeRepresentation>
+          </l:VariableRepresentation>
+        </l:Variable>
+        <l:Variable>
+          <r:Agency>example.org</r:Agency>
+          <r:ID>7e1ce7ec-a89c-4106-a988-4c5702d35352</r:ID>
+          <r:Version>1</r:Version>
+          <l:VariableName>
+            <r:String xml:lang="en">PET_COUNT</r:String>
+          </l:VariableName>
+          <r:Label>
+            <r:Content xml:lang="en">Number of pets</r:Content>
+          </r:Label>
+          <r:QuestionReference>
+            <r:URN>urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1</r:URN>
+            <r:Agency>example.org</r:Agency>
+            <r:ID>665be58c-b00d-4fa1-9262-cfe34bd3c207</r:ID>
+            <r:Version>1</r:Version>
+            <r:TypeOfObject>QuestionItem</r:TypeOfObject>
+          </r:QuestionReference>
+          <l:VariableRepresentation>
+            <r:NumericRepresentation>
+              <r:NumberRange>
+                <r:Low>0</r:Low>
+                <r:High>50</r:High>
+              </r:NumberRange>
+              <r:NumericTypeCode>Integer</r:NumericTypeCode>
+            </r:NumericRepresentation>
+          </l:VariableRepresentation>
+        </l:Variable>
+      </l:VariableScheme>
+    </l:LogicalProduct>
+    <pi:PhysicalInstance>
+      <r:Agency>example.org</r:Agency>
+      <r:ID>0b5f5e65-241c-443c-975e-9882f44cae35</r:ID>
+      <r:Version>1</r:Version>
+      <r:Citation>
+        <r:Title>
+          <r:String xml:lang="en">Pet survey 2026</r:String>
+        </r:Title>
+      </r:Citation>
+      <pi:DataFileIdentification>
+        <pi:DataFileURI>https://example.org/pets-2026.csv</pi:DataFileURI>
+      </pi:DataFileIdentification>
+    </pi:PhysicalInstance>
+  </s:StudyUnit>
+</DDIInstance>

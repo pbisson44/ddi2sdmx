@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph ddi["LFS.xml · DDI-L 3.3"]
+    v_V_SEX["Variable V_SEX<br>Sex<br>CodeList CL_SEX"]
+    v_V_REGION["Variable V_REGION<br>Region<br>CodeList CL_REGION"]
+    v_V_EMPSTAT["Variable V_EMPSTAT<br>Employment Status<br>CodeList CL_EMPSTAT"]
+    v_V_AGE["Variable V_AGE<br>Age"]
+    v_V_EDLEVEL["Variable V_EDLEVEL<br>Education Level<br>CodeList CL_EDLEVEL"]
+  end
+  subgraph sdmx["IE_CSO:LFS(1.0.0) · SDMX-ML 3.0"]
+    c_SEX["Dimension SEX<br>Codelist CL_SEX"]
+    c_REGION["Dimension REGION<br>Codelist CL_REGION"]
+    c_EMPLOYMENT_STATUS["Attribute EMPLOYMENT_STATUS<br>Codelist CL_EMPLOYMENT_STATUS"]
+    c_AGE["Attribute AGE<br>Decimal"]
+    c_EDUCATION_LEVEL["Attribute EDUCATION_LEVEL<br>Codelist CL_EDUCATION_LEVEL"]
+    c_OBS_VALUE["Measure OBS_VALUE<br>added: SDMX needs a measure"]
+  end
+  v_V_SEX --> c_SEX
+  v_V_REGION --> c_REGION
+  v_V_EMPSTAT --> c_EMPLOYMENT_STATUS
+  v_V_AGE --> c_AGE
+  v_V_EDLEVEL --> c_EDUCATION_LEVEL
+  classDef dim fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+  class c_SEX,c_REGION dim
+  classDef attr fill:#e0e7ff,stroke:#4f46e5,color:#0f172a
+  class c_EMPLOYMENT_STATUS,c_AGE,c_EDUCATION_LEVEL attr
+  classDef measure fill:#fef3c7,stroke:#b45309,color:#0f172a
+  class c_OBS_VALUE measure
+  classDef ddi fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  class v_V_EMPSTAT,v_V_SEX,v_V_AGE,v_V_REGION,v_V_EDLEVEL ddi

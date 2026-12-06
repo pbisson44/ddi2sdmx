@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-6"?>
+<!-- Synthetic DDI-Codebook 2.5 file: a bilingual survey with two data files
+     (waves). Valid against the official DDI-Codebook 2.5 schema. -->
+<codeBook xmlns="ddi:codebook:2_5" version="2.5" ID="CB-HEALTH" xml:lang="en">
+  <stdyDscr>
+    <citation>
+      <titlStmt>
+        <titl>Community Health Survey</titl>
+        <parTitl xml:lang="fr">Enquête sur la santé dans les collectivités</parTitl>
+        <IDNo agency="ca.example">CHS-2025</IDNo>
+      </titlStmt>
+    </citation>
+  </stdyDscr>
+  <fileDscr ID="F2024">
+    <fileTxt><fileName>Health survey 2024</fileName></fileTxt>
+  </fileDscr>
+  <fileDscr ID="F2025">
+    <fileTxt><fileName>Health survey 2025</fileName></fileTxt>
+  </fileDscr>
+  <dataDscr>
+    <var ID="V1" name="SEX" files="F2024 F2025" intrvl="discrete">
+      <labl>Sex of respondent</labl>
+      <labl xml:lang="fr">Sexe du répondant</labl>
+      <qstn>
+        <qstnLit>What is your sex?</qstnLit>
+        <qstnLit xml:lang="fr">Quel est votre sexe?</qstnLit>
+      </qstn>
+      <catgry><catValu>1</catValu><labl>Male</labl><labl xml:lang="fr">Homme</labl></catgry>
+      <catgry><catValu>2</catValu><labl>Female</labl><labl xml:lang="fr">Femme</labl></catgry>
+      <catgry missing="Y"><catValu>9</catValu><labl>Not stated</labl></catgry>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V2" name="AGE" files="F2024 F2025" intrvl="contin">
+      <labl>Age in years</labl>
+      <labl xml:lang="fr">Âge en années</labl>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+    <var ID="V3" name="REGION" files="F2025" intrvl="discrete">
+      <labl>Region of residence</labl>
+      <labl xml:lang="fr">Région de résidence</labl>
+      <catgry><catValu>N</catValu><labl>North</labl><labl xml:lang="fr">Nord</labl></catgry>
+      <catgry><catValu>S</catValu><labl>South</labl><labl xml:lang="fr">Sud</labl></catgry>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V4" name="COMMENT" files="F2024" intrvl="discrete">
+      <labl>Open comment</labl>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V5" name="VISIT_DATE" files="F2025" intrvl="discrete">
+      <labl>Date of last visit</labl>
+      <varFormat type="character" schema="other" category="date"/>
+    </var>
+  </dataDscr>
+</codeBook>

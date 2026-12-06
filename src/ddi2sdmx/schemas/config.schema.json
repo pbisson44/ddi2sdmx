@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/pbisson44/ddi2sdmx/main/src/ddi2sdmx/schemas/config.schema.json",
+  "additionalProperties": false,
+  "description": "Settings for 'ddi2sdmx convert --config FILE'.",
+  "properties": {
+    "physical": {
+      "description": "The DDI file to convert, relative to this config file.",
+      "type": "string"
+    },
+    "questionnaire": {
+      "description": "Optional second file with question text.",
+      "type": "string"
+    },
+    "agency": {
+      "description": "Agency that owns the structures, e.g. CA_STATCAN.",
+      "type": "string"
+    },
+    "dsd_id": {
+      "description": "ID of the DSD.",
+      "type": "string"
+    },
+    "lang": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "Label language, or several; the first is primary."
+    },
+    "dimensions": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      ],
+      "description": "Variable names to use as dimensions."
+    },
+    "time_dimension": {
+      "description": "Add a TIME_PERIOD time dimension.",
+      "type": "boolean"
+    },
+    "physical_instance": {
+      "description": "Convert one wave of a series file (ID or title).",
+      "type": "string"
+    },
+    "ncube": {
+      "description": "Convert one aggregate table (DDI-Codebook nCube): ID, name or label.",
+      "type": "string"
+    },
+    "dataflow": {
+      "description": "Also write a Dataflow.",
+      "type": "boolean"
+    },
+    "dataflow_id": {
+      "description": "ID of the Dataflow.",
+      "type": "string"
+    },
+    "artefact_version": {
+      "description": "Version of every artefact, e.g. 1.0.0.",
+      "type": "string"
+    },
+    "study_urn": {
+      "description": "Persistent identifier of the study.",
+      "type": "string"
+    },
+    "output_sdmx": {
+      "description": "Where to write the SDMX, relative to this config file.",
+      "type": "string"
+    },
+    "output_prov": {
+      "description": "Where to write PROV-O provenance: Turtle, or JSON-LD (.jsonld).",
+      "type": "string"
+    },
+    "output_msd": {
+      "description": "Where to write the metadata structure of the study documentation (DDI-Codebook, or a DDI-L StudyUnit or Group).",
+      "type": "string"
+    },
+    "output_metadata": {
+      "description": "Where to write the study documentation as an SDMX metadata report (DDI-Codebook, or a DDI-L StudyUnit or Group).",
+      "type": "string"
+    },
+    "validate": {
+      "description": "Check the output; fail if invalid.",
+      "type": "boolean"
+    },
+    "prepared": {
+      "description": "Time written in the header; fixes it for reproducible output.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "format": {
+      "description": "Output format; default sdmx-ml-3.0.",
+      "enum": [
+        "sdmx-ml-3.0",
+        "sdmx-ml-2.1",
+        "sdmx-json-2.0"
+      ],
+      "type": "string"
+    },
+    "sandbox": {
+      "description": "Parse the input in a separate process capped in memory and CPU.",
+      "type": "boolean"
+    },
+    "reuse_from": {
+      "description": "SDMX-ML files with codelists and concepts to reuse.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "reuse_codelists": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Local codelist ID to an existing one, e.g. \"SDMX:CL_FREQ(1.0)\".",
+      "type": "object"
+    },
+    "reuse_concepts": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Component ID to an existing concept, e.g. \"SDMX:CROSS_DOMAIN_CONCEPTS(1.0).FREQ\".",
+      "type": "object"
+    },
+    "cache_dir": {
+      "description": "Folder to keep documents read in, reused while unchanged.",
+      "type": "string"
+    },
+    "mapping": {
+      "description": "Mapping file: rules choosing dimensions and reuse.",
+      "type": "string"
+    },
+    "canonical": {
+      "description": "Write the output in canonical form (C14N 2.0, or sorted compact JSON).",
+      "type": "boolean"
+    },
+    "key_from": {
+      "description": "CSV of the data: its smallest key of coded variables becomes the dimensions. Not used, with a warning, when the dimensions are given.",
+      "type": "string"
+    },
+    "validate_input": {
+      "description": "Check the input and the questionnaire against the official DDI schema first.",
+      "type": "boolean"
+    },
+    "max_input_mb": {
+      "description": "Largest input file, in MB; default 2048.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "max_objects": {
+      "description": "Most DDI objects read from one file; default 10e6.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sandbox_memory_mb": {
+      "description": "Memory cap of the sandboxed parser, in MB.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "sandbox_cpu_seconds": {
+      "description": "CPU-time cap of the sandboxed parser, in seconds.",
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "title": "ddi2sdmx convert configuration",
+  "type": "object"
+}

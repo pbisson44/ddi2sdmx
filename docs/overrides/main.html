@@ -1,0 +1,12 @@
+{#- Theme overrides shared by the English and French sites. -#}
+{% extends "base.html" %}
+
+{% block announce %}
+  {% if config.theme.language == "fr" %}
+    <strong>ddi2sdmx 0.0.1</strong> arrive bientôt sur PyPI. D'ici là,
+    <a href="{{ 'curriculum/module-02-install/' | url }}">installez-le depuis GitHub</a>.
+  {% else %}
+    <strong>ddi2sdmx 0.0.1</strong> is on its way to PyPI. Until then,
+    <a href="{{ 'curriculum/module-02-install/' | url }}">install it from GitHub</a>.
+  {% endif %}
+{% endblock %}

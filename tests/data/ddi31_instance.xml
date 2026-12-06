@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.1 DDIInstance. DDI-L 3.1 differs from 3.2/3.3:
+     IDs are attributes, codelists are CodeScheme, labels hold text directly.
+     Valid against the official DDI-L 3.1 schema. -->
+<ddi:DDIInstance xmlns:ddi="ddi:instance:3_1" xmlns:r="ddi:reusable:3_1"
+    xmlns:s="ddi:studyunit:3_1" xmlns:c="ddi:conceptualcomponent:3_1"
+    xmlns:d="ddi:datacollection:3_1" xmlns:l="ddi:logicalproduct:3_1"
+    xmlns:pi="ddi:physicalinstance:3_1"
+    id="instance-1" agency="ca.example" version="1.0.0">
+  <s:StudyUnit id="study-1" agency="ca.example" version="1.0.0">
+    <r:Citation>
+      <r:Title xml:lang="en">Example Health Survey</r:Title>
+    </r:Citation>
+    <s:Abstract id="abs-1"><r:Content xml:lang="en">Synthetic test study.</r:Content></s:Abstract>
+    <r:UniverseReference><r:ID>universe-1</r:ID></r:UniverseReference>
+    <s:Purpose id="pur-1"><r:Content xml:lang="en">Testing ddi2sdmx.</r:Content></s:Purpose>
+    <c:ConceptualComponent id="cc-1" agency="ca.example" version="1.0.0">
+      <c:ConceptScheme id="cs-1" agency="ca.example" version="1.0.0">
+        <c:Concept id="concept-health" version="1.0.0">
+          <r:Label xml:lang="en">Self-rated health</r:Label>
+          <r:Label xml:lang="fr">Santé autoévaluée</r:Label>
+          <r:Description xml:lang="en">How a person rates their own health.</r:Description>
+        </c:Concept>
+      </c:ConceptScheme>
+    </c:ConceptualComponent>
+    <d:DataCollection id="dc-1" agency="ca.example" version="1.0.0">
+      <d:QuestionScheme id="qs-1" agency="ca.example" version="1.0.0">
+        <d:QuestionItem id="q-province" version="1.0.0">
+          <d:QuestionText xml:lang="en"><d:LiteralText><d:Text>In which province do you live?</d:Text></d:LiteralText></d:QuestionText>
+          <d:QuestionText xml:lang="fr"><d:LiteralText><d:Text>Dans quelle province habitez-vous?</d:Text></d:LiteralText></d:QuestionText>
+          <d:TextDomain/>
+        </d:QuestionItem>
+      </d:QuestionScheme>
+    </d:DataCollection>
+    <l:LogicalProduct id="lp-1" agency="ca.example" version="1.0.0">
+      <l:CategoryScheme id="cats-1" agency="ca.example" version="1.0.0">
+        <l:Category id="cat-ns" version="1.0.0"><r:Label xml:lang="en">Nova Scotia</r:Label><r:Label xml:lang="fr">Nouvelle-Écosse</r:Label></l:Category>
+        <l:Category id="cat-qc" version="1.0.0"><r:Label xml:lang="en">Quebec</r:Label><r:Label xml:lang="fr">Québec</r:Label></l:Category>
+        <l:Category id="cat-good" version="1.0.0"><r:Label xml:lang="en">Good</r:Label><r:Label xml:lang="fr">Bonne</r:Label></l:Category>
+        <l:Category id="cat-poor" version="1.0.0"><r:Label xml:lang="en">Poor</r:Label><r:Label xml:lang="fr">Mauvaise</r:Label></l:Category>
+      </l:CategoryScheme>
+      <l:CodeScheme id="cl-geo" agency="ca.example" version="1.0.0">
+        <r:Label xml:lang="en">Province</r:Label>
+        <l:Code><l:CategoryReference><r:ID>cat-ns</r:ID></l:CategoryReference><l:Value>12</l:Value></l:Code>
+        <l:Code><l:CategoryReference><r:ID>cat-qc</r:ID></l:CategoryReference><l:Value>24</l:Value></l:Code>
+      </l:CodeScheme>
+      <l:CodeScheme id="cl-health" agency="ca.example" version="1.0.0">
+        <r:Label xml:lang="en">Health rating</r:Label>
+        <l:Code><l:CategoryReference><r:ID>cat-good</r:ID></l:CategoryReference><l:Value>1</l:Value></l:Code>
+        <l:Code><l:CategoryReference><r:ID>cat-poor</r:ID></l:CategoryReference><l:Value>2</l:Value></l:Code>
+      </l:CodeScheme>
+      <l:VariableScheme id="vs-1" agency="ca.example" version="1.0.0">
+        <l:Variable id="v-prov" version="1.0.0">
+          <l:VariableName>PROV</l:VariableName>
+          <r:Label xml:lang="en">Province of residence</r:Label>
+          <r:Label xml:lang="fr">Province de résidence</r:Label>
+          <l:QuestionReference><r:ID>q-province</r:ID></l:QuestionReference>
+          <l:Representation>
+            <l:CodeRepresentation><r:CodeSchemeReference><r:ID>cl-geo</r:ID></r:CodeSchemeReference></l:CodeRepresentation>
+          </l:Representation>
+        </l:Variable>
+        <l:Variable id="v-health" version="1.0.0">
+          <l:VariableName>GENHLTH</l:VariableName>
+          <l:ConceptReference><r:ID>concept-health</r:ID></l:ConceptReference>
+          <l:Representation>
+            <l:CodeRepresentation><r:CodeSchemeReference><r:ID>cl-health</r:ID></r:CodeSchemeReference></l:CodeRepresentation>
+          </l:Representation>
+        </l:Variable>
+        <l:Variable id="v-age" version="1.0.0">
+          <l:VariableName>AGE</l:VariableName>
+          <r:Label xml:lang="en">Age in years</r:Label>
+          <l:Representation>
+            <l:NumericRepresentation type="Integer"/>
+          </l:Representation>
+        </l:Variable>
+      </l:VariableScheme>
+    </l:LogicalProduct>
+    <pi:PhysicalInstance id="pi-2025" agency="ca.example" version="1.0.0">
+      <r:Citation><r:Title xml:lang="en">Example Health Survey 2025</r:Title></r:Citation>
+      <pi:RecordLayoutReference><r:ID>rl-1</r:ID></pi:RecordLayoutReference>
+      <pi:DataFileIdentification id="dfi-1"><pi:URI>health2025.csv</pi:URI></pi:DataFileIdentification>
+    </pi:PhysicalInstance>
+  </s:StudyUnit>
+</ddi:DDIInstance>

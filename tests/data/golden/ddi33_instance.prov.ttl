@@ -1,0 +1,231 @@
+@prefix ddi2sdmx: <https://ddi2sdmx.example.org/prov#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ddi2sdmx:codelist_cl-geo a prov:Entity ;
+    prov:value "Geography" ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity .
+
+ddi2sdmx:codelist_cl-health a prov:Entity ;
+    prov:value "Health rating" ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity .
+
+ddi2sdmx:sdmx_output a prov:Entity ;
+    prov:hadMember <urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).12>,
+        <urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).24>,
+        <urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).E>,
+        <urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).1>,
+        <urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).2>,
+        <urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_GEOGRAPHY(1.0.0)>,
+        <urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_HEALTH_RATING(1.0.0)>,
+        <urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).AGE>,
+        <urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).GENHLTH>,
+        <urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).PROV>,
+        <urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ca.example:CS_DDI33_INSTANCE(1.0.0)>,
+        <urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ca.example:DDI33_INSTANCE(1.0.0).AGE>,
+        <urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ca.example:DDI33_INSTANCE(1.0.0)>,
+        <urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).GENHLTH>,
+        <urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).PROV> ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity .
+
+ddi2sdmx:variable_v-age a prov:Entity ;
+    prov:value "Age in years" ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity .
+
+ddi2sdmx:variable_v-health a prov:Entity ;
+    prov:value "Self-rated health" ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity .
+
+ddi2sdmx:variable_v-prov a prov:Entity ;
+    prov:value "Province of residence" ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity .
+
+ddi2sdmx:agent_ca.example a prov:Agent,
+        prov:Organization .
+
+ddi2sdmx:ddi_QuestionItem_q-province a prov:Entity ;
+    ddi2sdmx:byteEnd 2392 ;
+    ddi2sdmx:byteStart 1947 ;
+    ddi2sdmx:ddiId "q-province" ;
+    ddi2sdmx:ddiType "QuestionItem" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance .
+
+ddi2sdmx:software_ddi2sdmx a prov:SoftwareAgent ;
+    prov:value "ddi2sdmx {version}" .
+
+<urn:ddi:ca.example:cl-geo:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 6197 ;
+    ddi2sdmx:byteStart 4913 ;
+    ddi2sdmx:ddiId "cl-geo" ;
+    ddi2sdmx:ddiType "CodeList" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 94 .
+
+<urn:ddi:ca.example:cl-health:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 7151 ;
+    ddi2sdmx:byteStart 6206 ;
+    ddi2sdmx:ddiId "cl-health" ;
+    ddi2sdmx:ddiType "CodeList" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 115 .
+
+<urn:ddi:ca.example:code-east:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 6175 ;
+    ddi2sdmx:byteStart 5167 ;
+    ddi2sdmx:ddiId "cl-geo/E" ;
+    ddi2sdmx:ddiType "Code" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 99 .
+
+<urn:ddi:ca.example:code-good:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 6794 ;
+    ddi2sdmx:byteStart 6470 ;
+    ddi2sdmx:ddiId "cl-health/1" ;
+    ddi2sdmx:ddiType "Code" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 120 .
+
+<urn:ddi:ca.example:code-ns:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 5813 ;
+    ddi2sdmx:byteStart 5484 ;
+    ddi2sdmx:ddiId "cl-geo/12" ;
+    ddi2sdmx:ddiType "Code" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 103 .
+
+<urn:ddi:ca.example:code-poor:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 7129 ;
+    ddi2sdmx:byteStart 6805 ;
+    ddi2sdmx:ddiId "cl-health/2" ;
+    ddi2sdmx:ddiType "Code" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 125 .
+
+<urn:ddi:ca.example:code-qc:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 6155 ;
+    ddi2sdmx:byteStart 5826 ;
+    ddi2sdmx:ddiId "cl-geo/24" ;
+    ddi2sdmx:ddiType "Code" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 108 .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).12> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:code-ns:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Code" .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).24> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:code-qc:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Code" .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).E> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:code-east:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Code" .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).1> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:code-good:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Code" .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).2> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:code-poor:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Code" .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_GEOGRAPHY(1.0.0)> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:cl-geo:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Codelist" .
+
+<urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_HEALTH_RATING(1.0.0)> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:cl-health:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Codelist" .
+
+<urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).AGE> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:v-age:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Concept" .
+
+<urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).GENHLTH> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:v-health:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Concept" .
+
+<urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).PROV> a prov:Entity ;
+    prov:wasDerivedFrom ddi2sdmx:ddi_QuestionItem_q-province,
+        <urn:ddi:ca.example:v-prov:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Concept" .
+
+<urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ca.example:CS_DDI33_INSTANCE(1.0.0)> a prov:Entity ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "ConceptScheme" .
+
+<urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ca.example:DDI33_INSTANCE(1.0.0).AGE> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:v-age:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "DataAttribute" .
+
+<urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ca.example:DDI33_INSTANCE(1.0.0)> a prov:Entity ;
+    prov:wasDerivedFrom ddi2sdmx:source_ddi33_instance ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "DataStructure" .
+
+<urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).GENHLTH> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:v-health:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Dimension" .
+
+<urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).PROV> a prov:Entity ;
+    prov:wasDerivedFrom <urn:ddi:ca.example:v-prov:1> ;
+    prov:wasGeneratedBy ddi2sdmx:conversion_activity ;
+    ddi2sdmx:sdmxType "Dimension" .
+
+<urn:ddi:ca.example:v-age:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 9350 ;
+    ddi2sdmx:byteStart 8848 ;
+    ddi2sdmx:ddiId "v-age" ;
+    ddi2sdmx:ddiType "Variable" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 157 .
+
+<urn:ddi:ca.example:v-health:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 8839 ;
+    ddi2sdmx:byteStart 8150 ;
+    ddi2sdmx:ddiId "v-health" ;
+    ddi2sdmx:ddiType "Variable" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 147 .
+
+<urn:ddi:ca.example:v-prov:1> a prov:Entity ;
+    ddi2sdmx:byteEnd 8141 ;
+    ddi2sdmx:byteStart 7310 ;
+    ddi2sdmx:ddiId "v-prov" ;
+    ddi2sdmx:ddiType "Variable" ;
+    ddi2sdmx:inFile ddi2sdmx:source_ddi33_instance ;
+    ddi2sdmx:line 136 .
+
+ddi2sdmx:source_ddi33_instance a prov:Entity ;
+    prov:value "ddi33_instance.xml" ;
+    ddi2sdmx:blake3 "d510eb6fd50768e94d644246de6701ae862b61186c86a0503cf3241d119f9e62" ;
+    ddi2sdmx:sha256 "027369dc591c7aebfe2efdd7228d04e4df14284e405a0d1de19ecc0d1675709d" .
+
+ddi2sdmx:conversion_activity a prov:Activity ;
+    prov:endedAtTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    prov:startedAtTime "2026-01-01T00:00:00+00:00"^^xsd:dateTime ;
+    prov:wasAssociatedWith ddi2sdmx:agent_ca.example,
+        ddi2sdmx:software_ddi2sdmx ;
+    ddi2sdmx:lineageRoot "bdab2eca671c75fc0e68a56efb07c183015df6500d3cbac7ab1ae68157513515" ;
+    ddi2sdmx:settings "{\"agency\": \"ca.example\", \"artefact_version\": \"1.0.0\", \"canonical\": false, \"dataflow\": false, \"dataflow_id\": null, \"dimensions\": null, \"dsd_id\": \"DDI33_INSTANCE\", \"format\": \"sdmx-ml-3.0\", \"lang\": [\"en\"], \"physical\": \"ddi33_instance.xml\", \"physical_instance\": null, \"questionnaire\": null, \"study_urn\": null, \"time_dimension\": false}" ;
+    ddi2sdmx:toolVersion "{version}" .
+

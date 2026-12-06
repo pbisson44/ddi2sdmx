@@ -1,0 +1,31 @@
+flowchart LR
+  dsd[["DataStructure IE_CSO:LFS(1.0.0)"]]
+  subgraph key["Key: 2 × 8 = 16 combinations"]
+    c_SEX["Dimension SEX"]
+    c_REGION["Dimension REGION"]
+  end
+  subgraph attrs["Attributes"]
+    c_EMPLOYMENT_STATUS["Attribute EMPLOYMENT_STATUS"]
+    c_AGE["Attribute AGE<br>Decimal"]
+    c_EDUCATION_LEVEL["Attribute EDUCATION_LEVEL"]
+  end
+  cl_CL_SEX["Codelist CL_SEX<br>1 Male<br>2 Female"]
+  cl_CL_REGION["Codelist CL_REGION<br>01 Border<br>02 Dublin<br>03 Mid-East<br>04 Midland<br>05 Mid-West<br>06 South-East<br>07 South-West<br>08 West"]
+  cl_CL_EMPLOYMENT_STATUS["Codelist CL_EMPLOYMENT_STATUS<br>1 Employed<br>2 Unemployed<br>3 Inactive"]
+  cl_CL_EDUCATION_LEVEL["Codelist CL_EDUCATION_LEVEL<br>1 Primary or below<br>2 Lower secondary<br>3 Upper secondary<br>4 Third level non-degree<br>5 Degree or above"]
+  c_OBS_VALUE["Measure OBS_VALUE"]
+  dsd --> key
+  dsd --> attrs
+  c_SEX --> cl_CL_SEX
+  c_REGION --> cl_CL_REGION
+  c_EMPLOYMENT_STATUS --> cl_CL_EMPLOYMENT_STATUS
+  c_EDUCATION_LEVEL --> cl_CL_EDUCATION_LEVEL
+  dsd --> c_OBS_VALUE
+  classDef dim fill:#ccfbf1,stroke:#0f766e,color:#0f172a
+  class c_SEX,c_REGION dim
+  classDef attr fill:#e0e7ff,stroke:#4f46e5,color:#0f172a
+  class c_EMPLOYMENT_STATUS,c_AGE,c_EDUCATION_LEVEL attr
+  classDef measure fill:#fef3c7,stroke:#b45309,color:#0f172a
+  class c_OBS_VALUE measure
+  classDef sdmx fill:#f0fdfa,stroke:#0f766e,color:#0f172a
+  class dsd,cl_CL_SEX,cl_CL_REGION,cl_CL_EMPLOYMENT_STATUS,cl_CL_EDUCATION_LEVEL sdmx

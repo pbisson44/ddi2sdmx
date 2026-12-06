@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.3 FragmentInstance for the Labour Force Survey
+     demo, bundled with ddi2sdmx for 'ddi2sdmx demo' and the course. One wave
+     (PhysicalInstance), five variables, four codelists. The questions are in
+     Ireland_LabourSurvey.xml. Valid against the official DDI-L 3.3 schema. -->
+<FragmentInstance xmlns="ddi:instance:3_3"
+    xmlns:r="ddi:reusable:3_3"
+    xmlns:l="ddi:logicalproduct:3_3"
+    xmlns:pi="ddi:physicalinstance:3_3">
+  <TopLevelReference><r:Agency>ie.cso</r:Agency><r:ID>PI_LFS_2020</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>PhysicalInstance</r:TypeOfObject></TopLevelReference>
+
+  <!-- PhysicalInstance: the wave, and the record that lists its variables -->
+  <Fragment>
+    <pi:PhysicalInstance>
+      <r:Agency>ie.cso</r:Agency><r:ID>PI_LFS_2020</r:ID><r:Version>1.0.0</r:Version>
+      <r:Citation><r:Title><r:String xml:lang="en">Ireland Labour Force Survey 2020</r:String></r:Title></r:Citation>
+      <r:DataRelationshipReference><r:Agency>ie.cso</r:Agency><r:ID>DR_LFS_MAIN</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>DataRelationship</r:TypeOfObject></r:DataRelationshipReference>
+    </pi:PhysicalInstance>
+  </Fragment>
+  <Fragment>
+    <l:DataRelationship>
+      <r:Agency>ie.cso</r:Agency><r:ID>DR_LFS_MAIN</r:ID><r:Version>1.0.0</r:Version>
+      <l:LogicalRecord>
+        <r:Agency>ie.cso</r:Agency><r:ID>LR_LFS_MAIN</r:ID><r:Version>1.0.0</r:Version>
+        <l:VariablesInRecord>
+          <l:VariableUsedReference><r:Agency>ie.cso</r:Agency><r:ID>V_EMPSTAT</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+          <l:VariableUsedReference><r:Agency>ie.cso</r:Agency><r:ID>V_SEX</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+          <l:VariableUsedReference><r:Agency>ie.cso</r:Agency><r:ID>V_AGE</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+          <l:VariableUsedReference><r:Agency>ie.cso</r:Agency><r:ID>V_REGION</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+          <l:VariableUsedReference><r:Agency>ie.cso</r:Agency><r:ID>V_EDLEVEL</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Variable</r:TypeOfObject></l:VariableUsedReference>
+        </l:VariablesInRecord>
+      </l:LogicalRecord>
+    </l:DataRelationship>
+  </Fragment>
+
+  <!-- Variables -->
+  <Fragment>
+    <l:Variable>
+      <r:Agency>ie.cso</r:Agency><r:ID>V_EMPSTAT</r:ID><r:Version>1.0.0</r:Version>
+      <l:VariableName><r:String xml:lang="en">Employment Status</r:String></l:VariableName>
+      <r:QuestionReference><r:Agency>ie.cso</r:Agency><r:ID>Q_EMPSTAT</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></r:QuestionReference>
+      <l:VariableRepresentation>
+        <r:CodeRepresentation><r:CodeListReference><r:Agency>ie.cso</r:Agency><r:ID>CL_EMPSTAT</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference></r:CodeRepresentation>
+      </l:VariableRepresentation>
+    </l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable>
+      <r:Agency>ie.cso</r:Agency><r:ID>V_SEX</r:ID><r:Version>1.0.0</r:Version>
+      <l:VariableName><r:String xml:lang="en">Sex</r:String></l:VariableName>
+      <r:QuestionReference><r:Agency>ie.cso</r:Agency><r:ID>Q_SEX</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></r:QuestionReference>
+      <l:VariableRepresentation>
+        <r:CodeRepresentation><r:CodeListReference><r:Agency>ie.cso</r:Agency><r:ID>CL_SEX</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference></r:CodeRepresentation>
+      </l:VariableRepresentation>
+    </l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable>
+      <r:Agency>ie.cso</r:Agency><r:ID>V_AGE</r:ID><r:Version>1.0.0</r:Version>
+      <l:VariableName><r:String xml:lang="en">Age</r:String></l:VariableName>
+      <r:QuestionReference><r:Agency>ie.cso</r:Agency><r:ID>Q_AGE</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>QuestionItem</r:TypeOfObject></r:QuestionReference>
+      <l:VariableRepresentation>
+        <r:NumericRepresentation><r:NumericTypeCode>Integer</r:NumericTypeCode></r:NumericRepresentation>
+      </l:VariableRepresentation>
+    </l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable>
+      <r:Agency>ie.cso</r:Agency><r:ID>V_REGION</r:ID><r:Version>1.0.0</r:Version>
+      <l:VariableName><r:String xml:lang="en">Region</r:String></l:VariableName>
+      <l:VariableRepresentation>
+        <r:CodeRepresentation><r:CodeListReference><r:Agency>ie.cso</r:Agency><r:ID>CL_REGION</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference></r:CodeRepresentation>
+      </l:VariableRepresentation>
+    </l:Variable>
+  </Fragment>
+  <Fragment>
+    <l:Variable>
+      <r:Agency>ie.cso</r:Agency><r:ID>V_EDLEVEL</r:ID><r:Version>1.0.0</r:Version>
+      <l:VariableName><r:String xml:lang="en">Education Level</r:String></l:VariableName>
+      <l:VariableRepresentation>
+        <r:CodeRepresentation><r:CodeListReference><r:Agency>ie.cso</r:Agency><r:ID>CL_EDLEVEL</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference></r:CodeRepresentation>
+      </l:VariableRepresentation>
+    </l:Variable>
+  </Fragment>
+
+  <!-- Categories: the meaning of each code -->
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EMPSTAT_1</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Employed</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EMPSTAT_2</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Unemployed</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EMPSTAT_3</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Inactive</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_SEX_1</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Male</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_SEX_2</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Female</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_01</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Border</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_02</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Dublin</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_03</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Mid-East</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_04</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Midland</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_05</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Mid-West</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_06</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">South-East</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_07</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">South-West</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_08</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">West</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_1</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Primary or below</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_2</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Lower secondary</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_3</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Upper secondary</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_4</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Third level non-degree</r:Content></r:Label></l:Category>
+  </Fragment>
+  <Fragment>
+    <l:Category><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_5</r:ID><r:Version>1.0.0</r:Version><r:Label><r:Content xml:lang="en">Degree or above</r:Content></r:Label></l:Category>
+  </Fragment>
+
+  <!-- CodeLists -->
+  <Fragment>
+    <l:CodeList>
+      <r:Agency>ie.cso</r:Agency><r:ID>CL_EMPSTAT</r:ID><r:Version>1.0.0</r:Version>
+      <l:CodeListName><r:String xml:lang="en">Employment Status</r:String></l:CodeListName>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EMPSTAT_1</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EMPSTAT_1</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>1</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EMPSTAT_2</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EMPSTAT_2</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>2</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EMPSTAT_3</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EMPSTAT_3</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>3</r:Value></l:Code>
+    </l:CodeList>
+  </Fragment>
+  <Fragment>
+    <l:CodeList>
+      <r:Agency>ie.cso</r:Agency><r:ID>CL_SEX</r:ID><r:Version>1.0.0</r:Version>
+      <l:CodeListName><r:String xml:lang="en">Sex</r:String></l:CodeListName>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_SEX_1</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_SEX_1</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>1</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_SEX_2</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_SEX_2</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>2</r:Value></l:Code>
+    </l:CodeList>
+  </Fragment>
+  <Fragment>
+    <l:CodeList>
+      <r:Agency>ie.cso</r:Agency><r:ID>CL_REGION</r:ID><r:Version>1.0.0</r:Version>
+      <l:CodeListName><r:String xml:lang="en">Region</r:String></l:CodeListName>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_01</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_01</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>01</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_02</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_02</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>02</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_03</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_03</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>03</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_04</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_04</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>04</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_05</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_05</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>05</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_06</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_06</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>06</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_07</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_07</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>07</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_REGION_08</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_REGION_08</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>08</r:Value></l:Code>
+    </l:CodeList>
+  </Fragment>
+  <Fragment>
+    <l:CodeList>
+      <r:Agency>ie.cso</r:Agency><r:ID>CL_EDLEVEL</r:ID><r:Version>1.0.0</r:Version>
+      <l:CodeListName><r:String xml:lang="en">Education Level</r:String></l:CodeListName>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EDLEVEL_1</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_1</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>1</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EDLEVEL_2</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_2</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>2</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EDLEVEL_3</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_3</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>3</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EDLEVEL_4</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_4</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>4</r:Value></l:Code>
+      <l:Code><r:Agency>ie.cso</r:Agency><r:ID>C_EDLEVEL_5</r:ID><r:Version>1.0.0</r:Version><r:CategoryReference><r:Agency>ie.cso</r:Agency><r:ID>CAT_EDLEVEL_5</r:ID><r:Version>1.0.0</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference><r:Value>5</r:Value></l:Code>
+    </l:CodeList>
+  </Fragment>
+</FragmentInstance>

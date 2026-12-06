@@ -1,0 +1,34 @@
+flowchart LR
+  subgraph lfs["LFS.xml"]
+    pi["PhysicalInstance PI_LFS_2020<br>Ireland Labour Force Survey 2020"]
+    dr["DataRelationship DR_LFS_MAIN"]
+    v_V_EMPSTAT["Variable V_EMPSTAT<br>Employment Status"]
+    cl_CL_EMPSTAT["CodeList CL_EMPSTAT<br>3 codes"]
+    v_V_SEX["Variable V_SEX<br>Sex"]
+    cl_CL_SEX["CodeList CL_SEX<br>2 codes"]
+    v_V_AGE["Variable V_AGE<br>Age"]
+    v_V_REGION["Variable V_REGION<br>Region"]
+    cl_CL_REGION["CodeList CL_REGION<br>8 codes"]
+    v_V_EDLEVEL["Variable V_EDLEVEL<br>Education Level"]
+    cl_CL_EDLEVEL["CodeList CL_EDLEVEL<br>5 codes"]
+  end
+  subgraph questions["Ireland_LabourSurvey.xml"]
+    q_Q_EMPSTAT["QuestionItem Q_EMPSTAT<br>What is your current employment…"]
+    q_Q_SEX["QuestionItem Q_SEX<br>What is your sex? Male or Female."]
+    q_Q_AGE["QuestionItem Q_AGE<br>How old are you? Please give your…"]
+  end
+  pi --> dr
+  dr --> v_V_EMPSTAT
+  v_V_EMPSTAT --> cl_CL_EMPSTAT
+  dr --> v_V_SEX
+  v_V_SEX --> cl_CL_SEX
+  dr --> v_V_AGE
+  dr --> v_V_REGION
+  v_V_REGION --> cl_CL_REGION
+  dr --> v_V_EDLEVEL
+  v_V_EDLEVEL --> cl_CL_EDLEVEL
+  v_V_EMPSTAT -.-> q_Q_EMPSTAT
+  v_V_SEX -.-> q_Q_SEX
+  v_V_AGE -.-> q_Q_AGE
+  classDef ddi fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  class pi,dr,v_V_EMPSTAT,cl_CL_EMPSTAT,v_V_SEX,cl_CL_SEX,v_V_AGE,v_V_REGION,cl_CL_REGION,v_V_EDLEVEL,cl_CL_EDLEVEL,q_Q_EMPSTAT,q_Q_SEX,q_Q_AGE ddi

@@ -1,0 +1,237 @@
+[build-system]
+# Pinned: a new backend can change the built files (metadata version, file
+# order), which the reproducible-build check would catch only at release.
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ddi2sdmx"
+dynamic = ["version"]
+description = "Convert DDI-Lifecycle 3.x metadata into valid SDMX-ML 3.0 Data Structure Definitions"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["DDI", "SDMX", "metadata", "statistics", "data", "survey"]
+authors = [{ name = "pbisson44", email = "pbisson44@users.noreply.github.com" }]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: Free Threading :: 3 - Stable",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+  "Topic :: Text Processing :: Markup :: XML",
+  "Natural Language :: English",
+  "Natural Language :: French",
+]
+dependencies = [
+  "lxml>=4.9",
+  "rdflib>=6.0",
+  "click>=8.0",
+  "pydantic>=2.6",
+  "blake3>=0.4",
+  "jsonschema>=4.18",
+]
+
+[project.optional-dependencies]
+validate = ["sdmx1>=2.26"]
+registry = ["httpx>=0.27"]
+# The Rust reader and orjson: same results, several times faster on large
+# files. On a free-threaded Python, install ddi2sdmx-core alone: orjson does
+# not support it, and ddi2sdmx falls back to the standard json module.
+fast = ["ddi2sdmx-core==0.0.1", "orjson>=3.9"]
+# Mapping proposals from Claude (`ddi2sdmx suggest --ai`).
+ai = ["anthropic>=2.3"]
+# Typo-tolerant search (falls back to difflib without it).
+search = ["rapidfuzz>=3.9"]
+# Several people editing one conversion's settings at once (CRDT).
+coedit = ["pycrdt>=0.12"]
+# A second SDMX-ML 3.0 writer, driven by the official XSD, to cross-check ours.
+crosscheck = ["xmlschema>=4.3"]
+# SPARQL over the provenance of many conversions (`ddi2sdmx prov`).
+sparql = ["pyoxigraph>=0.5"]
+# Sigstore signatures of outputs (`ddi2sdmx sign`).
+sign = ["sigstore>=4.5"]
+# Z3 proofs that written IDs and versions fit the SDMX schema (`ddi2sdmx prove`).
+proofs = ["z3-solver>=4.13"]
+# The documentation site (zensical.toml): `uv run zensical serve`.
+docs = ["zensical==0.1.2", "mkdocstrings-python==2.0.11"]
+# Exact pins: a new release of a checker must not change a result by surprise.
+dev = [
+  "pytest==9.0.3",
+  "pytest-cov==7.1.0",
+  "pytest-bdd==9.0.1",
+  "hypothesis==6.170.12",
+  "ruff==0.15.14",
+  "mypy==2.1.0",
+  "lxml-stubs==0.5.1",
+  "pymarkdownlnt==0.9.41",
+  "pip-audit==2.10.1",
+  "twine==7.0.0",
+  "hatch==1.16.5",
+  "mutmut==3.7.0; sys_platform != 'win32'",
+  "xmlschema==4.3.2",
+  "crosshair-tool==0.0.112",
+  # Coverage-guided fuzzing; wheels exist for Linux and Python 3.12+ only.
+  "atheris==3.1.0; python_version >= '3.12' and python_version < '3.15' and sys_platform == 'linux'",
+]
+
+[project.scripts]
+ddi2sdmx = "ddi2sdmx.cli:main"
+
+[project.urls]
+Homepage      = "https://github.com/pbisson44/ddi2sdmx"
+Documentation = "https://pbisson44.github.io/ddi2sdmx/"
+Repository    = "https://github.com/pbisson44/ddi2sdmx"
+Changelog     = "https://github.com/pbisson44/ddi2sdmx/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/pbisson44/ddi2sdmx/issues"
+
+# During development the Rust reader is built from this repository.
+[tool.uv.sources]
+ddi2sdmx-core = { path = "rust/ddi2sdmx-core" }
+
+[tool.hatch.version]
+path = "src/ddi2sdmx/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ddi2sdmx"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/",
+  "tests/",
+  "docs/",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "pyproject.toml",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/W/F pycodestyle and pyflakes; I imports; UP pyupgrade; B bugbear;
+# C4 comprehensions; ANN annotations; N pep8-naming; SLF private access;
+# D docstrings (Google); C90 complexity; S security (bandit); SIM
+# simplifications; RUF ruff's own; PT pytest style.
+select = [
+  "E", "F", "W", "I", "UP", "B", "C4", "ANN",
+  "N", "SLF", "D", "C90", "S", "SIM", "RUF", "PT",
+]
+ignore = []
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.per-file-ignores]
+# Tests: assert is the point (S101); random data is fine (S311); fake
+# tokens and passwords are test fixtures (S105, S106); test functions
+# document themselves by name (D).
+"tests/**" = ["D", "S101", "S105", "S106", "S311"]
+"fuzz/**" = ["D", "S101"]
+"demo/**" = ["D"]
+
+[tool.mypy]
+# Everything with Python in it, so `mypy` and `mypy .` check the same files.
+# scripts/check.sh runs it twice: for Linux and, with --platform win32, for
+# Windows, where the sandbox's POSIX-only calls must stay behind checks.
+files = ["src/ddi2sdmx", "tests", "scripts", "fuzz", "demo"]
+# mutmut's working copy (mutants/) holds a second copy of everything.
+exclude = ["^mutants/"]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+mypy_path = "src"
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["lxml", "lxml.*"]
+ignore_missing_imports = true
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["rdflib", "rdflib.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["click", "click.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["ddi2sdmx.cli"]
+disallow_untyped_decorators = false
+disable_error_code = ["no-any-return"]
+
+[[tool.mypy.overrides]]
+# sdmx1 (transform/validate.py) and rapidfuzz's stubs (search) pull in
+# numpy, sdmx1 through pandas. numpy 2.5, which the lock picks on Python 3.12+, writes
+# its stubs in 3.12 syntax that mypy refuses while targeting 3.11: treat
+# them as untyped, stubs included.
+module = ["sdmx", "numpy", "numpy.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+follow_imports_for_stubs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Unknown markers or settings are errors, and an xfail that passes fails.
+addopts = "--tb=short -q --strict-markers --strict-config"
+xfail_strict = true
+markers = [
+  "slow: takes seconds; skipped during mutation testing",
+  "live: talks to a real service; skipped unless its variable is set",
+  "rocksdb: opens an on-disk Oxigraph store; left out of mutation runs (see tests/conftest.py)",
+  "course: runs the code on a documentation page (the course, the guide, the README...); left out of mutation runs (see tests/conftest.py)",
+]
+# Any warning fails the test that raises it: a file or database left open
+# (ResourceWarning) is a bug, and so is a deprecation nobody saw. Two
+# warnings from other libraries are let through.
+filterwarnings = [
+  "error",
+  # rdflib 7.6 reads JSON-LD through its own deprecated ConjunctiveGraph;
+  # module 9 of the course reads JSON-LD with rdflib.
+  "ignore:ConjunctiveGraph is deprecated:DeprecationWarning:rdflib",
+  # Free-threaded Python turns the GIL back on for lxml (see batch.py).
+  "ignore:The global interpreter lock \\(GIL\\) has been enabled:RuntimeWarning",
+]
+
+[tool.coverage.run]
+source = ["ddi2sdmx"]
+branch = true
+omit   = ["*/examples/run_lfs_demo.py"]
+
+[tool.coverage.report]
+exclude_also = ["if TYPE_CHECKING:"]
+# Lines and branches together; check.sh and CI fail below this.
+fail_under = 98
+show_missing = true
+skip_covered = true
+
+# Mutation testing: checks that the tests notice when the code is changed.
+# Run locally (Linux/macOS): uv run mutmut run, then uv run mutmut results.
+# Takes about 15-40 minutes for the whole package; see the developer guide.
+[tool.mutmut]
+source_paths = ["src/ddi2sdmx/"]
+do_not_mutate = ["src/ddi2sdmx/examples/*", "src/ddi2sdmx/schemas/*"]
+pytest_add_cli_args_test_selection = ["tests/"]
+# The large Ireland series test takes ~5 s; run per mutant it would make a
+# full run take hours. The normal test suite still runs it.
+# The docs-site and naming tests check files mutants do not touch.
+pytest_add_cli_args = [
+  "-m", "not slow",
+  "--ignore=tests/test_docs_site.py",
+  "--ignore=tests/test_naming.py",
+]
+also_copy = ["src/ddi2sdmx/", "demo/", "tests/"]

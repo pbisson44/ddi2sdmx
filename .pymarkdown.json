@@ -1,0 +1,21 @@
+{
+  "plugins": {
+    "md013": {
+      "enabled": false
+    },
+    "md024": {
+      "siblings_only": true
+    },
+    "md033": {
+      "allowed_elements": "!--,div,p,img,span,figure,figcaption"
+    },
+    "md046": {
+      "enabled": false
+    }
+  },
+  "extensions": {
+    "front-matter": {
+      "enabled": true
+    }
+  }
+}

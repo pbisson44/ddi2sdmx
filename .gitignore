@@ -1,0 +1,28 @@
+# The environment uv sync makes
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.hatch/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg
+demo/quarterly_dsds/
+mutants/
+.hypothesis/
+rust/ddi2sdmx-core/target/
+
+# Fuzzing (fuzz/fuzz_ddi.py): the growing corpus and libFuzzer artifacts
+fuzz/corpus/
+crash-*
+leak-*
+timeout-*
+
+# Documentation site (zensical build)
+site/

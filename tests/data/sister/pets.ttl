@@ -1,0 +1,477 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ddigraph: <https://pbisson44.github.io/ddigraph/ns/1.0/> .
+@prefix disco: <http://rdf-vocabulary.ddialliance.org/discovery#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<urn:ddigraph:membership:pets-fragment:1144dc1294da5f658858541ea6d06645> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 237 ;
+    ddigraph:member <urn:ddi:example.org:ee22992f-849a-4889-8517-d6f510fa6d9b:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:1536eeefa602f48ea026cfe8badfe6d4> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 61 ;
+    ddigraph:member <urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:17dd717dab2b3ec6dc4da5eba0e693ce> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 44 ;
+    ddigraph:member <urn:ddi:example.org:6ce6d4d9-28f1-4b94-aaf8-6937045ad86b:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:46b1945e5f7fc32feffc2f3cc1f8de7a> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 182 ;
+    ddigraph:member <urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:598cb4f66be1034643e3891362c62893> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 253 ;
+    ddigraph:member <urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:628df65778cd6ee0ccf9665e2c7d1a55> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 84 ;
+    ddigraph:member <urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:65ddc9ff3ddaefd31cc35d2007912179> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 213 ;
+    ddigraph:member <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:6ba2496987d82cbee116d5d812175547> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 116 ;
+    ddigraph:member <urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:830d35d35f25b516bfd2706e95ddaaed> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 306 ;
+    ddigraph:member <urn:ddi:example.org:7e1ce7ec-a89c-4106-a988-4c5702d35352:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:8f1e3009214ab984f6fabc4ecede1b43> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 276 ;
+    ddigraph:member <urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:975cda678a0a25954f4fab4d402182b8> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 335 ;
+    ddigraph:member <urn:ddi:example.org:0b5f5e65-241c-443c-975e-9882f44cae35:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:a29d29e58d691edf4544558435af7e78> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 100 ;
+    ddigraph:member <urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:a589264cf45c7962444087d4b9889ed3> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 196 ;
+    ddigraph:member <urn:ddi:example.org:1665952f-e6d1-5113-9b04-11d51ec7cdf6:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:aef7323c9e355dea34d551c1c9962058> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 224 ;
+    ddigraph:member <urn:ddi:example.org:85602d96-9aed-47f0-9ff8-dd7c7e0e2692:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:b65639436b4ca4cc68ae6915d3894240> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 168 ;
+    ddigraph:member <urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:be7dbd3c8aebd7f7a662f0fbbc729cca> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 10 ;
+    ddigraph:member <urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:membership:pets-fragment:c9000a6a57f805e05c5631ebf25185be> a ddigraph:Membership ;
+    ddigraph:dataset "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:line 145 ;
+    ddigraph:member <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1> ;
+    ddigraph:source "pets-fragment.xml" .
+
+<urn:ddigraph:relationship:1144dc1294da5f658858541ea6d06645:HAS_CATEGORY:46b1945e5f7fc32feffc2f3cc1f8de7a:0> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1> ;
+    rdf:predicate ddigraph:hasCategory ;
+    rdf:subject <urn:ddi:example.org:ee22992f-849a-4889-8517-d6f510fa6d9b:1> ;
+    ddigraph:ordinal 0 ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:1536eeefa602f48ea026cfe8badfe6d4:ASKS_QUESTION:628df65778cd6ee0ccf9665e2c7d1a55> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> ;
+    rdf:predicate ddigraph:asksQuestion ;
+    rdf:subject <urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:1536eeefa602f48ea026cfe8badfe6d4:ASKS_QUESTION:a29d29e58d691edf4544558435af7e78> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1> ;
+    rdf:predicate ddigraph:asksQuestion ;
+    rdf:subject <urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:17dd717dab2b3ec6dc4da5eba0e693ce:IN_QUESTION_SCHEME:1536eeefa602f48ea026cfe8badfe6d4> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1> ;
+    rdf:predicate ddigraph:inQuestionScheme ;
+    rdf:subject <urn:ddi:example.org:6ce6d4d9-28f1-4b94-aaf8-6937045ad86b:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:598cb4f66be1034643e3891362c62893:REFERENCES_VARIABLE:830d35d35f25b516bfd2706e95ddaaed> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:7e1ce7ec-a89c-4106-a988-4c5702d35352:1> ;
+    rdf:predicate ddigraph:referencesVariable ;
+    rdf:subject <urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:598cb4f66be1034643e3891362c62893:REFERENCES_VARIABLE:8f1e3009214ab984f6fabc4ecede1b43> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1> ;
+    rdf:predicate ddigraph:referencesVariable ;
+    rdf:subject <urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:65ddc9ff3ddaefd31cc35d2007912179:CONTAINS:1144dc1294da5f658858541ea6d06645:1> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:ee22992f-849a-4889-8517-d6f510fa6d9b:1> ;
+    rdf:predicate ddigraph:contains ;
+    rdf:subject <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    ddigraph:ordinal 1 .
+
+<urn:ddigraph:relationship:65ddc9ff3ddaefd31cc35d2007912179:CONTAINS:aef7323c9e355dea34d551c1c9962058:0> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:85602d96-9aed-47f0-9ff8-dd7c7e0e2692:1> ;
+    rdf:predicate ddigraph:contains ;
+    rdf:subject <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    ddigraph:ordinal 0 .
+
+<urn:ddigraph:relationship:6ba2496987d82cbee116d5d812175547:IN_CODELIST_SCHEME:a589264cf45c7962444087d4b9889ed3> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:1665952f-e6d1-5113-9b04-11d51ec7cdf6:1> ;
+    rdf:predicate ddigraph:inCodelistScheme ;
+    rdf:subject <urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:6ba2496987d82cbee116d5d812175547:IN_VARIABLE_SCHEME:598cb4f66be1034643e3891362c62893> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1> ;
+    rdf:predicate ddigraph:inVariableScheme ;
+    rdf:subject <urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:6ba2496987d82cbee116d5d812175547:USES_CATEGORY_SCHEME:c9000a6a57f805e05c5631ebf25185be> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1> ;
+    rdf:predicate ddigraph:usesCategoryScheme ;
+    rdf:subject <urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:830d35d35f25b516bfd2706e95ddaaed:REFERENCES_QUESTION:a29d29e58d691edf4544558435af7e78> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1> ;
+    rdf:predicate ddigraph:referencesQuestion ;
+    rdf:subject <urn:ddi:example.org:7e1ce7ec-a89c-4106-a988-4c5702d35352:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:8f1e3009214ab984f6fabc4ecede1b43:REFERENCES_QUESTION:628df65778cd6ee0ccf9665e2c7d1a55> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> ;
+    rdf:predicate ddigraph:referencesQuestion ;
+    rdf:subject <urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:8f1e3009214ab984f6fabc4ecede1b43:USES_CODELIST:65ddc9ff3ddaefd31cc35d2007912179> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    rdf:predicate ddigraph:usesCodelist ;
+    rdf:subject <urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:a589264cf45c7962444087d4b9889ed3:USES_CODELIST:65ddc9ff3ddaefd31cc35d2007912179> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    rdf:predicate ddigraph:usesCodelist ;
+    rdf:subject <urn:ddi:example.org:1665952f-e6d1-5113-9b04-11d51ec7cdf6:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:aef7323c9e355dea34d551c1c9962058:HAS_CATEGORY:b65639436b4ca4cc68ae6915d3894240:0> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1> ;
+    rdf:predicate ddigraph:hasCategory ;
+    rdf:subject <urn:ddi:example.org:85602d96-9aed-47f0-9ff8-dd7c7e0e2692:1> ;
+    ddigraph:ordinal 0 ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:be7dbd3c8aebd7f7a662f0fbbc729cca:HAS_DATA_COLLECTION:17dd717dab2b3ec6dc4da5eba0e693ce> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:6ce6d4d9-28f1-4b94-aaf8-6937045ad86b:1> ;
+    rdf:predicate ddigraph:hasDataCollection ;
+    rdf:subject <urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:be7dbd3c8aebd7f7a662f0fbbc729cca:HAS_PHYSICAL_INSTANCE:975cda678a0a25954f4fab4d402182b8> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:0b5f5e65-241c-443c-975e-9882f44cae35:1> ;
+    rdf:predicate ddigraph:hasPhysicalInstance ;
+    rdf:subject <urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:be7dbd3c8aebd7f7a662f0fbbc729cca:LOGICALPRODUCT:6ba2496987d82cbee116d5d812175547> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> ;
+    rdf:predicate ddigraph:logicalProduct ;
+    rdf:subject <urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:bfab89fef8580a397837e6bbd8921015:HAS_ENTRY_POINT:be7dbd3c8aebd7f7a662f0fbbc729cca> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> ;
+    rdf:predicate ddigraph:hasEntryPoint ;
+    rdf:subject <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:c9000a6a57f805e05c5631ebf25185be:HAS_CATEGORY:46b1945e5f7fc32feffc2f3cc1f8de7a:1> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1> ;
+    rdf:predicate ddigraph:hasCategory ;
+    rdf:subject <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1> ;
+    ddigraph:ordinal 1 ;
+    ddigraph:resolution "exact" .
+
+<urn:ddigraph:relationship:c9000a6a57f805e05c5631ebf25185be:HAS_CATEGORY:b65639436b4ca4cc68ae6915d3894240:0> a rdf:Statement ;
+    rdf:object <urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1> ;
+    rdf:predicate ddigraph:hasCategory ;
+    rdf:subject <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1> ;
+    ddigraph:ordinal 0 ;
+    ddigraph:resolution "exact" .
+
+<urn:ddi:example.org:0b5f5e65-241c-443c-975e-9882f44cae35:1> a ddigraph:PhysicalInstance ;
+    dcterms:identifier "urn:ddi:example.org:0b5f5e65-241c-443c-975e-9882f44cae35:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "0b5f5e65-241c-443c-975e-9882f44cae35" ;
+    ddigraph:key "975cda678a0a25954f4fab4d402182b8" .
+
+<urn:ddi:example.org:1665952f-e6d1-5113-9b04-11d51ec7cdf6:1> a ddigraph:CodeListScheme ;
+    rdfs:label "Code list scheme"@en ;
+    dcterms:identifier "urn:ddi:example.org:1665952f-e6d1-5113-9b04-11d51ec7cdf6:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    disco:responseDomain <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "1665952f-e6d1-5113-9b04-11d51ec7cdf6" ;
+    ddigraph:key "a589264cf45c7962444087d4b9889ed3" ;
+    ddigraph:usesCodelist <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> .
+
+<urn:ddi:example.org:6ce6d4d9-28f1-4b94-aaf8-6937045ad86b:1> a ddigraph:DataCollection ;
+    rdfs:label "Data collection"@en ;
+    dcterms:identifier "urn:ddi:example.org:6ce6d4d9-28f1-4b94-aaf8-6937045ad86b:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "6ce6d4d9-28f1-4b94-aaf8-6937045ad86b" ;
+    ddigraph:inQuestionScheme <urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1> ;
+    ddigraph:key "17dd717dab2b3ec6dc4da5eba0e693ce" .
+
+<urn:ddi:example.org:7e1ce7ec-a89c-4106-a988-4c5702d35352:1> a disco:Variable,
+        ddigraph:Variable ;
+    rdfs:label "Number of pets"@en ;
+    dcterms:identifier "urn:ddi:example.org:7e1ce7ec-a89c-4106-a988-4c5702d35352:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "7e1ce7ec-a89c-4106-a988-4c5702d35352" ;
+    ddigraph:key "830d35d35f25b516bfd2706e95ddaaed" ;
+    ddigraph:name "PET_COUNT"@en ;
+    ddigraph:referencesQuestion <urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1> ;
+    ddigraph:representationType "numeric" .
+
+<urn:ddi:example.org:85602d96-9aed-47f0-9ff8-dd7c7e0e2692:1> a ddigraph:Code ;
+    dcterms:identifier "urn:ddi:example.org:85602d96-9aed-47f0-9ff8-dd7c7e0e2692:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "85602d96-9aed-47f0-9ff8-dd7c7e0e2692" ;
+    ddigraph:hasCategory <urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1> ;
+    ddigraph:key "aef7323c9e355dea34d551c1c9962058" ;
+    ddigraph:value "1" .
+
+<urn:ddi:example.org:ee22992f-849a-4889-8517-d6f510fa6d9b:1> a ddigraph:Code ;
+    dcterms:identifier "urn:ddi:example.org:ee22992f-849a-4889-8517-d6f510fa6d9b:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "ee22992f-849a-4889-8517-d6f510fa6d9b" ;
+    ddigraph:hasCategory <urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1> ;
+    ddigraph:key "1144dc1294da5f658858541ea6d06645" ;
+    ddigraph:value "2" .
+
+<urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1> a ddigraph:VariableScheme ;
+    rdfs:label "Variable scheme"@en ;
+    dcterms:identifier "urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "09af4e87-8408-54d5-9e7f-19bb50015ae9" ;
+    ddigraph:key "598cb4f66be1034643e3891362c62893" ;
+    ddigraph:referencesVariable <urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1>,
+        <urn:ddi:example.org:7e1ce7ec-a89c-4106-a988-4c5702d35352:1> .
+
+<urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1> a disco:Questionnaire,
+        ddigraph:QuestionScheme ;
+    rdfs:label "Question scheme"@en ;
+    dcterms:identifier "urn:ddi:example.org:2de2e017-f050-59ca-aa86-426f8701de96:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    disco:question <urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1>,
+        <urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> ;
+    owl:versionInfo "1" ;
+    ddigraph:asksQuestion <urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1>,
+        <urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> ;
+    ddigraph:ddiId "2de2e017-f050-59ca-aa86-426f8701de96" ;
+    ddigraph:key "1536eeefa602f48ea026cfe8badfe6d4" .
+
+<urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1> a skos:Concept,
+        ddigraph:Category ;
+    dcterms:identifier "urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    skos:inScheme <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1>,
+        <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    skos:prefLabel "South"@en ;
+    ddigraph:categoryLabel "South"@en ;
+    ddigraph:ddiId "4f6b8728-de97-4875-acef-eba9ed03ed7d" ;
+    ddigraph:key "46b1945e5f7fc32feffc2f3cc1f8de7a" ;
+    ddigraph:name "South"@en .
+
+<urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1> a disco:Variable,
+        ddigraph:Variable ;
+    rdfs:label "Region"@en ;
+    dcterms:identifier "urn:ddi:example.org:71ca96b9-8911-4389-9c35-48b1efcf8341:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    disco:responseDomain <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "71ca96b9-8911-4389-9c35-48b1efcf8341" ;
+    ddigraph:key "8f1e3009214ab984f6fabc4ecede1b43" ;
+    ddigraph:name "REGION"@en ;
+    ddigraph:referencesQuestion <urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> ;
+    ddigraph:representationType "code" ;
+    ddigraph:usesCodelist <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> .
+
+<urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1> a skos:Concept,
+        ddigraph:Category ;
+    dcterms:identifier "urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    skos:inScheme <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1>,
+        <urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> ;
+    skos:prefLabel "North"@en ;
+    ddigraph:categoryLabel "North"@en ;
+    ddigraph:ddiId "7be19a73-f0f4-41e2-940e-8778f5311fb7" ;
+    ddigraph:key "b65639436b4ca4cc68ae6915d3894240" ;
+    ddigraph:name "North"@en .
+
+<urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> a ddigraph:LogicalProduct ;
+    rdfs:label "Logical product"@en ;
+    dcterms:identifier "urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "1135f8ee-2290-4bcc-9255-d93b9b42cbcd" ;
+    ddigraph:inCodelistScheme <urn:ddi:example.org:1665952f-e6d1-5113-9b04-11d51ec7cdf6:1> ;
+    ddigraph:inVariableScheme <urn:ddi:example.org:09af4e87-8408-54d5-9e7f-19bb50015ae9:1> ;
+    ddigraph:key "6ba2496987d82cbee116d5d812175547" ;
+    ddigraph:usesCategoryScheme <urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1> .
+
+<urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1> a disco:Question,
+        ddigraph:QuestionItem ;
+    rdfs:label "Pet count question"@en ;
+    dcterms:identifier "urn:ddi:example.org:665be58c-b00d-4fa1-9262-cfe34bd3c207:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    disco:questionText "How many pets live in your home?"@en ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "665be58c-b00d-4fa1-9262-cfe34bd3c207" ;
+    ddigraph:key "a29d29e58d691edf4544558435af7e78" .
+
+<urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1> a disco:Question,
+        ddigraph:QuestionItem ;
+    rdfs:label "Region question"@en ;
+    dcterms:identifier "urn:ddi:example.org:802dfd14-a67e-4971-8e69-dd13616d076d:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    disco:questionText "Where do you live?"@en ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "802dfd14-a67e-4971-8e69-dd13616d076d" ;
+    ddigraph:key "628df65778cd6ee0ccf9665e2c7d1a55" .
+
+<urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> a disco:Study,
+        ddigraph:StudyUnit ;
+    dcterms:identifier "urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    dcterms:title "Pet survey"@en ;
+    owl:versionInfo "1" ;
+    ddigraph:ddiId "a53f8d43-a086-4acb-a86c-4b672f119e05" ;
+    ddigraph:hasDataCollection <urn:ddi:example.org:6ce6d4d9-28f1-4b94-aaf8-6937045ad86b:1> ;
+    ddigraph:hasPhysicalInstance <urn:ddi:example.org:0b5f5e65-241c-443c-975e-9882f44cae35:1> ;
+    ddigraph:key "be7dbd3c8aebd7f7a662f0fbbc729cca" ;
+    ddigraph:logicalProduct <urn:ddi:example.org:1135f8ee-2290-4bcc-9255-d93b9b42cbcd:1> .
+
+<urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1> a skos:ConceptScheme,
+        ddigraph:CategoryScheme ;
+    dcterms:identifier "urn:ddi:example.org:d6274816-7cbd-5b07-aa6b-f168e0c82e87:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    skos:prefLabel "Category scheme"@en ;
+    ddigraph:ddiId "d6274816-7cbd-5b07-aa6b-f168e0c82e87" ;
+    ddigraph:hasCategory <urn:ddi:example.org:4f6b8728-de97-4875-acef-eba9ed03ed7d:1>,
+        <urn:ddi:example.org:7be19a73-f0f4-41e2-940e-8778f5311fb7:1> ;
+    ddigraph:key "c9000a6a57f805e05c5631ebf25185be" .
+
+<urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1> a skos:ConceptScheme,
+        ddigraph:CodeList ;
+    dcterms:identifier "urn:ddi:example.org:e0bea127-ddd6-4529-a3c0-281fcda59ddb:1" ;
+    dcterms:isPartOf <urn:ddigraph:scoped:pets-fragment:%3Adataset> ;
+    dcterms:publisher "example.org" ;
+    owl:versionInfo "1" ;
+    skos:prefLabel "Region codes"@en ;
+    ddigraph:codeCount 2 ;
+    ddigraph:contains <urn:ddi:example.org:85602d96-9aed-47f0-9ff8-dd7c7e0e2692:1>,
+        <urn:ddi:example.org:ee22992f-849a-4889-8517-d6f510fa6d9b:1> ;
+    ddigraph:ddiId "e0bea127-ddd6-4529-a3c0-281fcda59ddb" ;
+    ddigraph:key "65ddc9ff3ddaefd31cc35d2007912179" ;
+    ddigraph:name "Region codes"@en .
+
+<urn:ddigraph:scoped:pets-fragment:%3Adataset> a dcat:Dataset,
+        ddigraph:Dataset ;
+    ddigraph:datasetId "pets-fragment" ;
+    ddigraph:flavor "lifecycle" ;
+    ddigraph:hasEntryPoint <urn:ddi:example.org:a53f8d43-a086-4acb-a86c-4b672f119e05:1> ;
+    ddigraph:key "bfab89fef8580a397837e6bbd8921015" ;
+    ddigraph:keyScheme "b3-128/1" ;
+    ddigraph:source "pets-fragment.xml" .
+

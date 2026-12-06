@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.3 FragmentInstance: a Group ties two
+     StudyUnits, one per wave, and every object is a Fragment of its own,
+     found by reference. The 2025 DataCollection names its Methodology with
+     a wrong TypeOfObject, as some tools write it, and a ResourcePackage
+     has texts that are not the study's. One coded variable, so that the
+     file converts too. Valid against the official DDI-L 3.3 schema. -->
+<ddi:FragmentInstance xmlns:ddi="ddi:instance:3_3" xmlns:r="ddi:reusable:3_3"
+    xmlns:s="ddi:studyunit:3_3" xmlns:g="ddi:group:3_3"
+    xmlns:c="ddi:conceptualcomponent:3_3" xmlns:d="ddi:datacollection:3_3"
+    xmlns:l="ddi:logicalproduct:3_3" xmlns:pi="ddi:physicalinstance:3_3">
+  <ddi:TopLevelReference><r:Agency>ca.example</r:Agency><r:ID>g-travel</r:ID>
+    <r:Version>1</r:Version><r:TypeOfObject>Group</r:TypeOfObject></ddi:TopLevelReference>
+  <ddi:Fragment>
+    <g:ResourcePackage>
+      <r:Agency>ca.example</r:Agency><r:ID>rp-shared</r:ID><r:Version>1</r:Version>
+      <r:Citation><r:Title><r:String xml:lang="en">Shared resources</r:String></r:Title></r:Citation>
+      <r:Purpose><r:Content xml:lang="en">Not a study.</r:Content></r:Purpose>
+    </g:ResourcePackage>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <g:Group>
+      <r:Agency>ca.example</r:Agency><r:ID>g-travel</r:ID><r:Version>1</r:Version>
+      <r:Citation><r:Title><r:String xml:lang="en">Travel Survey of Residents</r:String>
+        <r:String xml:lang="fr">Enquête sur les voyages des résidents</r:String></r:Title></r:Citation>
+      <r:Abstract><r:Content xml:lang="en">How residents travel, every year.</r:Content>
+        <r:Content xml:lang="fr">Comment les résidents voyagent, chaque année.</r:Content></r:Abstract>
+      <r:UniverseReference><r:Agency>ca.example</r:Agency><r:ID>univ-residents</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>Universe</r:TypeOfObject></r:UniverseReference>
+      <r:StudyUnitReference><r:Agency>ca.example</r:Agency><r:ID>su-2024</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>StudyUnit</r:TypeOfObject></r:StudyUnitReference>
+      <r:StudyUnitReference><r:Agency>ca.example</r:Agency><r:ID>su-2025</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>StudyUnit</r:TypeOfObject></r:StudyUnitReference>
+    </g:Group>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <s:StudyUnit>
+      <r:Agency>ca.example</r:Agency><r:ID>su-2024</r:ID><r:Version>1</r:Version>
+      <r:Citation><r:Title><r:String xml:lang="en">Travel Survey of Residents 2024</r:String></r:Title></r:Citation>
+      <r:PhysicalInstanceReference><r:Agency>ca.example</r:Agency><r:ID>pi-2024</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>PhysicalInstance</r:TypeOfObject></r:PhysicalInstanceReference>
+    </s:StudyUnit>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <s:StudyUnit>
+      <r:Agency>ca.example</r:Agency><r:ID>su-2025</r:ID><r:Version>1</r:Version>
+      <r:Citation><r:Title><r:String xml:lang="en">Travel Survey of Residents 2025</r:String></r:Title></r:Citation>
+      <r:DataCollectionReference><r:Agency>ca.example</r:Agency><r:ID>dc-2025</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>DataCollection</r:TypeOfObject></r:DataCollectionReference>
+      <r:PhysicalInstanceReference><r:Agency>ca.example</r:Agency><r:ID>pi-2025</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>PhysicalInstance</r:TypeOfObject></r:PhysicalInstanceReference>
+    </s:StudyUnit>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <d:DataCollection>
+      <r:Agency>ca.example</r:Agency><r:ID>dc-2025</r:ID><r:Version>1</r:Version>
+      <d:MethodologyReference><r:Agency>ca.example</r:Agency><r:ID>meth-2025</r:ID>
+        <r:Version>1</r:Version><r:TypeOfObject>Instrument</r:TypeOfObject></d:MethodologyReference>
+    </d:DataCollection>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <d:Methodology>
+      <r:Agency>ca.example</r:Agency><r:ID>meth-2025</r:ID><r:Version>1</r:Version>
+      <d:SamplingProcedure><r:Agency>ca.example</r:Agency><r:ID>sp</r:ID><r:Version>1</r:Version>
+        <r:Description><r:Content xml:lang="en">Stratified random sample of dwellings</r:Content></r:Description></d:SamplingProcedure>
+    </d:Methodology>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <c:Universe>
+      <r:Agency>ca.example</r:Agency><r:ID>univ-residents</r:ID><r:Version>1</r:Version>
+      <r:Description><r:Content xml:lang="en">Residents aged 15 and over</r:Content></r:Description>
+    </c:Universe>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <l:Category>
+      <r:Agency>ca.example</r:Agency><r:ID>cat-dom</r:ID><r:Version>1</r:Version>
+      <r:Label><r:Content xml:lang="en">Domestic</r:Content><r:Content xml:lang="fr">Intérieur</r:Content></r:Label>
+    </l:Category>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <l:Category>
+      <r:Agency>ca.example</r:Agency><r:ID>cat-out</r:ID><r:Version>1</r:Version>
+      <r:Label><r:Content xml:lang="en">Outbound</r:Content><r:Content xml:lang="fr">Sortant</r:Content></r:Label>
+    </l:Category>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <l:CodeList>
+      <r:Agency>ca.example</r:Agency><r:ID>cl-dest</r:ID><r:Version>1</r:Version>
+      <r:Label><r:Content xml:lang="en">Destination</r:Content><r:Content xml:lang="fr">Destination</r:Content></r:Label>
+      <l:Code>
+        <r:Agency>ca.example</r:Agency><r:ID>code-dom</r:ID><r:Version>1</r:Version>
+        <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-dom</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+        <r:Value>1</r:Value>
+      </l:Code>
+      <l:Code>
+        <r:Agency>ca.example</r:Agency><r:ID>code-out</r:ID><r:Version>1</r:Version>
+        <r:CategoryReference><r:Agency>ca.example</r:Agency><r:ID>cat-out</r:ID><r:Version>1</r:Version><r:TypeOfObject>Category</r:TypeOfObject></r:CategoryReference>
+        <r:Value>2</r:Value>
+      </l:Code>
+    </l:CodeList>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <l:Variable>
+      <r:Agency>ca.example</r:Agency><r:ID>v-dest</r:ID><r:Version>1</r:Version>
+      <l:VariableName><r:String xml:lang="en">DEST</r:String></l:VariableName>
+      <r:Label><r:Content xml:lang="en">Destination</r:Content><r:Content xml:lang="fr">Destination</r:Content></r:Label>
+      <l:VariableRepresentation><r:CodeRepresentation>
+        <r:CodeListReference><r:Agency>ca.example</r:Agency><r:ID>cl-dest</r:ID><r:Version>1</r:Version><r:TypeOfObject>CodeList</r:TypeOfObject></r:CodeListReference>
+      </r:CodeRepresentation></l:VariableRepresentation>
+    </l:Variable>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <pi:PhysicalInstance>
+      <r:Agency>ca.example</r:Agency><r:ID>pi-2024</r:ID><r:Version>1</r:Version>
+    </pi:PhysicalInstance>
+  </ddi:Fragment>
+  <ddi:Fragment>
+    <pi:PhysicalInstance>
+      <r:Agency>ca.example</r:Agency><r:ID>pi-2025</r:ID><r:Version>1</r:Version>
+    </pi:PhysicalInstance>
+  </ddi:Fragment>
+</ddi:FragmentInstance>

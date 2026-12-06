@@ -1,0 +1,37 @@
+[build-system]
+requires = ["maturin>=1.15,<2"]
+build-backend = "maturin"
+
+[project]
+name = "ddi2sdmx-core"
+version = "0.0.1"
+description = "Fast DDI-Lifecycle reader for ddi2sdmx (Rust)"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "pbisson44", email = "pbisson44@users.noreply.github.com" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/pbisson44/ddi2sdmx"
+
+[tool.maturin]
+features = ["abi3"]
+module-name = "ddi2sdmx_core"
+
+# Rebuild the extension when its Rust sources change, so `uv sync` (and the
+# gate) never tests a stale build.
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "src/**/*.rs" },
+]

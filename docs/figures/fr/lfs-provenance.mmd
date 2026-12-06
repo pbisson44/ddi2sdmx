@@ -1,0 +1,23 @@
+flowchart LR
+  dim(["Dimension SEX<br>IE_CSO:LFS(1.0.0)"])
+  cl(["Codelist CL_SEX<br>IE_CSO:CL_SEX(1.0.0)"])
+  var(["Variable V_SEX<br>ligne 48, octets 3218–3853"])
+  ddicl(["CodeList CL_SEX<br>ligne 153, octets 10309–11058"])
+  file(["LFS.xml<br>sha256 eeb075721220…"])
+  act["Conversion<br>2026-10-27 12:00 UTC"]
+  agency{{"Agence IE_CSO"}}
+  software{{"Logiciel ddi2sdmx"}}
+  dim -->|"prov:wasDerivedFrom"| var
+  cl -->|"prov:wasDerivedFrom"| ddicl
+  var -->|"ddi2sdmx:inFile"| file
+  ddicl -->|"ddi2sdmx:inFile"| file
+  dim -->|"prov:wasGeneratedBy"| act
+  cl -->|"prov:wasGeneratedBy"| act
+  act -->|"prov:wasAssociatedWith"| agency
+  act -->|"prov:wasAssociatedWith"| software
+  classDef entity fill:#fffc87,stroke:#808000,color:#0f172a
+  class dim,cl,var,ddicl,file entity
+  classDef activity fill:#9fb1fc,stroke:#0000ff,color:#0f172a
+  class act activity
+  classDef agent fill:#fed37f,stroke:#ff8c00,color:#0f172a
+  class agency,software agent

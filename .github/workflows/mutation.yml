@@ -1,0 +1,100 @@
+name: Mutation testing
+
+# Mutation testing changes the code in thousands of small ways and checks
+# that a test fails each time. A whole-package run takes several hours of
+# test time, so it runs weekly and when started by hand (Actions → Mutation
+# testing → Run workflow), never on push, split into shards that run side by
+# side (.github/scripts/mutation_shards.py). The gate job merges the shards
+# and fails below MUTATION_MIN_SCORE, which only goes up: raise it when a
+# run scores higher (see the Quality assurance page).
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"  # Mondays, 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      min_score:
+        description: "Fail below this mutation score, in percent (empty: the recorded threshold)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+env:
+  # The recorded whole-package score, rounded down. Raise it, never lower it.
+  MUTATION_MIN_SCORE: "86"
+
+jobs:
+  mutmut:
+    name: Mutate (${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [provenance, convert, backends, rest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --all-extras
+
+      - name: Run mutmut on this shard
+        env:
+          HYPOTHESIS_PROFILE: mutation
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mapfile -t patterns < <(python .github/scripts/mutation_shards.py "$SHARD")
+          uv run mutmut run --max-children 4 "${patterns[@]}" > mutmut.log 2>&1 \
+            || { tail -n 50 mutmut.log; exit 1; }
+          tail -n 5 mutmut.log
+
+      - name: Shard summary
+        if: always()
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          uv run python .github/scripts/mutation_report.py \
+            --save "mutation-$SHARD.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the shard's results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mutation-${{ matrix.shard }}
+          path: mutation-${{ matrix.shard }}.json
+
+  gate:
+    name: Mutation score
+    needs: mutmut
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the shards' results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: mutation-*
+          merge-multiple: true
+
+      - name: Summary and gate
+        env:
+          MIN_SCORE: ${{ inputs.min_score || env.MUTATION_MIN_SCORE }}
+        run: |
+          for shard in $(python3 .github/scripts/mutation_shards.py --list); do
+            test -f "mutation-$shard.json" || { echo "missing shard: $shard"; exit 1; }
+          done
+          python3 .github/scripts/mutation_report.py --merge mutation-*.json \
+            --min "$MIN_SCORE" >> "$GITHUB_STEP_SUMMARY"

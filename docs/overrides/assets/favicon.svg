@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="ddi2sdmx">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14b8a6"/>
+      <stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- DDI: lines of metadata -->
+  <rect x="10" y="17" width="16" height="4" rx="2" fill="#fff"/>
+  <rect x="10" y="25" width="12" height="4" rx="2" fill="#fff" opacity=".85"/>
+  <rect x="10" y="33" width="16" height="4" rx="2" fill="#fff" opacity=".85"/>
+  <rect x="10" y="41" width="10" height="4" rx="2" fill="#fff" opacity=".7"/>
+  <!-- flow -->
+  <path d="M29 31h6m-3-3 3 3-3 3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- SDMX: a structure grid -->
+  <g fill="#fff">
+    <rect x="39" y="17" width="7" height="7" rx="1.5"/>
+    <rect x="48" y="17" width="7" height="7" rx="1.5" opacity=".85"/>
+    <rect x="39" y="26" width="7" height="7" rx="1.5" opacity=".85"/>
+    <rect x="48" y="26" width="7" height="7" rx="1.5"/>
+    <rect x="39" y="35" width="7" height="7" rx="1.5" opacity=".7"/>
+    <rect x="48" y="35" width="7" height="7" rx="1.5" opacity=".85"/>
+  </g>
+</svg>

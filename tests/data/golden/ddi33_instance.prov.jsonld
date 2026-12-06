@@ -1,0 +1,1015 @@
+[
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#agent_ca.example",
+    "@type": [
+      "http://www.w3.org/ns/prov#Agent",
+      "http://www.w3.org/ns/prov#Organization"
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#codelist_cl-geo",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "Géographie"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#codelist_cl-health",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "Cote de santé"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#conversion_activity",
+    "@type": [
+      "http://www.w3.org/ns/prov#Activity"
+    ],
+    "http://www.w3.org/ns/prov#endedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-01-01T00:00:00+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#startedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-01-01T00:00:00+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAssociatedWith": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#agent_ca.example"
+      },
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#software_ddi2sdmx"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#lineageRoot": [
+      {
+        "@value": "a6f029d3d1157cc396f287d9032eea73ca050aef81be648470fbe64184b78b81"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#settings": [
+      {
+        "@value": "{\"agency\": \"ca.example\", \"artefact_version\": \"1.0.0\", \"canonical\": false, \"dataflow\": true, \"dataflow_id\": null, \"dimensions\": null, \"dsd_id\": \"DDI33_INSTANCE\", \"format\": \"sdmx-ml-3.0\", \"lang\": [\"fr\", \"en\"], \"physical\": \"ddi33_instance.xml\", \"physical_instance\": null, \"questionnaire\": null, \"study_urn\": null, \"time_dimension\": false}"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#toolVersion": [
+      {
+        "@value": "{version}"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#ddi_QuestionItem_q-province",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 2392
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 1947
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "q-province"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "QuestionItem"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#sdmx_output",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#hadMember": [
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).12"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).24"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).E"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).1"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).2"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_GEOGRAPHY(1.0.0)"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_HEALTH_RATING(1.0.0)"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).AGE"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).GENHLTH"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).PROV"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ca.example:CS_DDI33_INSTANCE(1.0.0)"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ca.example:DDI33_INSTANCE(1.0.0).AGE"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ca.example:DDI33_INSTANCE(1.0.0)"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ca.example:DF_DDI33_INSTANCE(1.0.0)"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).GENHLTH"
+      },
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).PROV"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#software_ddi2sdmx",
+    "@type": [
+      "http://www.w3.org/ns/prov#SoftwareAgent"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "ddi2sdmx {version}"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "ddi33_instance.xml"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#blake3": [
+      {
+        "@value": "d510eb6fd50768e94d644246de6701ae862b61186c86a0503cf3241d119f9e62"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sha256": [
+      {
+        "@value": "027369dc591c7aebfe2efdd7228d04e4df14284e405a0d1de19ecc0d1675709d"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#variable_v-age",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "Âge en années"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#variable_v-health",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "Santé autoévaluée"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ]
+  },
+  {
+    "@id": "https://ddi2sdmx.example.org/prov#variable_v-prov",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#value": [
+      {
+        "@value": "Province de résidence"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:cl-geo:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6197
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 4913
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-geo"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "CodeList"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 94
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:cl-health:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 7151
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6206
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-health"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "CodeList"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 115
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:code-east:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6175
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5167
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-geo/E"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Code"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 99
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:code-good:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6794
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6470
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-health/1"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Code"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 120
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:code-ns:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5813
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5484
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-geo/12"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Code"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 103
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:code-poor:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 7129
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6805
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-health/2"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Code"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 125
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:code-qc:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 6155
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 5826
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "cl-geo/24"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Code"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 108
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:v-age:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 9350
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 8848
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "v-age"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Variable"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 157
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:v-health:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 8839
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 8150
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "v-health"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Variable"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 147
+      }
+    ]
+  },
+  {
+    "@id": "urn:ddi:ca.example:v-prov:1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "https://ddi2sdmx.example.org/prov#byteEnd": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 8141
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#byteStart": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 7310
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiId": [
+      {
+        "@value": "v-prov"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#ddiType": [
+      {
+        "@value": "Variable"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#inFile": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#line": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#integer",
+        "@value": 136
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).12",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:code-ns:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Code"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).24",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:code-qc:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Code"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_GEOGRAPHY(1.0.0).E",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:code-east:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Code"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).1",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:code-good:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Code"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Code=ca.example:CL_HEALTH_RATING(1.0.0).2",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:code-poor:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Code"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_GEOGRAPHY(1.0.0)",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:cl-geo:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Codelist"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.codelist.Codelist=ca.example:CL_HEALTH_RATING(1.0.0)",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:cl-health:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Codelist"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).AGE",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:v-age:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Concept"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).GENHLTH",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:v-health:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Concept"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.Concept=ca.example:CS_DDI33_INSTANCE(1.0.0).PROV",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#ddi_QuestionItem_q-province"
+      },
+      {
+        "@id": "urn:ddi:ca.example:v-prov:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Concept"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.conceptscheme.ConceptScheme=ca.example:CS_DDI33_INSTANCE(1.0.0)",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "ConceptScheme"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.DataAttribute=ca.example:DDI33_INSTANCE(1.0.0).AGE",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:v-age:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "DataAttribute"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ca.example:DDI33_INSTANCE(1.0.0)",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#source_ddi33_instance"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "DataStructure"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.Dataflow=ca.example:DF_DDI33_INSTANCE(1.0.0)",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.DataStructure=ca.example:DDI33_INSTANCE(1.0.0)"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Dataflow"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).GENHLTH",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:v-health:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Dimension"
+      }
+    ]
+  },
+  {
+    "@id": "urn:sdmx:org.sdmx.infomodel.datastructure.Dimension=ca.example:DDI33_INSTANCE(1.0.0).PROV",
+    "@type": [
+      "http://www.w3.org/ns/prov#Entity"
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "urn:ddi:ca.example:v-prov:1"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasGeneratedBy": [
+      {
+        "@id": "https://ddi2sdmx.example.org/prov#conversion_activity"
+      }
+    ],
+    "https://ddi2sdmx.example.org/prov#sdmxType": [
+      {
+        "@value": "Dimension"
+      }
+    ]
+  }
+]

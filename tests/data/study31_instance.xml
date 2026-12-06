@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Lifecycle 3.1 DDIInstance documenting one study, in
+     English and French: the texts of study33_instance.xml as DDI-L 3.1
+     writes them (IDs as attributes, one language per text element).
+     DDI-L 3.1 has no CountryCode and no WeightingMethodology.
+     Valid against the official DDI-L 3.1 schema. -->
+<ddi:DDIInstance xmlns:ddi="ddi:instance:3_1" xmlns:r="ddi:reusable:3_1"
+    xmlns:s="ddi:studyunit:3_1" xmlns:c="ddi:conceptualcomponent:3_1"
+    xmlns:d="ddi:datacollection:3_1" xmlns:l="ddi:logicalproduct:3_1"
+    xmlns:pi="ddi:physicalinstance:3_1" xmlns:a="ddi:archive:3_1"
+    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+    id="instance-1" agency="ca.example" version="1.0.0">
+  <r:Citation>
+    <r:Title xml:lang="en">Documentation of the Travel Survey</r:Title>
+    <r:Title xml:lang="fr">Documentation de l'Enquête sur les voyages</r:Title>
+    <r:Creator xml:lang="en">Metadata Unit</r:Creator>
+    <r:Publisher xml:lang="en">Example Statistics Office</r:Publisher>
+    <r:PublicationDate><r:SimpleDate>2026-02-01</r:SimpleDate></r:PublicationDate>
+    <r:InternationalIdentifier type="local">DOC-TRAVEL-2025</r:InternationalIdentifier>
+  </r:Citation>
+  <s:StudyUnit id="su-travel" agency="ca.example" version="1.0.0">
+    <r:Citation>
+      <r:Title xml:lang="en">Travel Survey of Residents</r:Title>
+      <r:Title xml:lang="fr">Enquête sur les voyages des résidents</r:Title>
+      <r:SubTitle xml:lang="en">2025 edition</r:SubTitle>
+      <r:SubTitle xml:lang="fr">Édition 2025</r:SubTitle>
+      <r:AlternateTitle xml:lang="en">TSR</r:AlternateTitle>
+      <r:Creator xml:lang="en">Tourism Statistics Division</r:Creator>
+      <r:Creator xml:lang="fr">Division de la statistique du tourisme</r:Creator>
+      <r:Publisher xml:lang="en">Example Statistics Office</r:Publisher>
+      <r:Publisher xml:lang="fr">Office de statistique exemple</r:Publisher>
+      <r:Contributor xml:lang="en">Survey Operations</r:Contributor>
+      <r:PublicationDate><r:SimpleDate>2026-01-15</r:SimpleDate></r:PublicationDate>
+      <r:InternationalIdentifier type="local">TSR-2025</r:InternationalIdentifier>
+      <r:Copyright xml:lang="en">© Example Statistics Office</r:Copyright>
+    </r:Citation>
+    <s:Abstract id="abstract-en">
+      <r:Content xml:lang="en"><xhtml:p>How residents <xhtml:b>travel</xhtml:b> within the country and abroad.</xhtml:p></r:Content>
+    </s:Abstract>
+    <s:Abstract id="abstract-fr">
+      <r:Content xml:lang="fr"><xhtml:p>Comment les résidents <xhtml:b>voyagent</xhtml:b> au pays et à l'étranger.</xhtml:p></r:Content>
+    </s:Abstract>
+    <r:UniverseReference><r:ID>univ-residents</r:ID>
+      <r:IdentifyingAgency>ca.example</r:IdentifyingAgency><r:Version>1.0.0</r:Version></r:UniverseReference>
+    <r:SeriesStatement>
+      <r:SeriesName xml:lang="en">Travel surveys</r:SeriesName>
+      <r:SeriesName xml:lang="fr">Enquêtes sur les voyages</r:SeriesName>
+      <r:SeriesDescription xml:lang="en">Annual surveys of travel since 2018.</r:SeriesDescription>
+    </r:SeriesStatement>
+    <r:FundingInformation>
+      <r:AgencyOrganizationReference><r:ID>org-ministry</r:ID>
+        <r:IdentifyingAgency>ca.example</r:IdentifyingAgency><r:Version>1.0.0</r:Version></r:AgencyOrganizationReference>
+      <r:GrantNumber>G-2025-17</r:GrantNumber>
+    </r:FundingInformation>
+    <s:Purpose id="purpose"><r:Content xml:lang="en">To measure domestic and outbound travel.</r:Content></s:Purpose>
+    <r:Coverage>
+      <r:TopicalCoverage id="topics">
+        <r:Subject xml:lang="en">Tourism</r:Subject>
+        <r:Keyword xml:lang="en">travel</r:Keyword>
+        <r:Keyword xml:lang="fr">voyages</r:Keyword>
+      </r:TopicalCoverage>
+      <r:SpatialCoverage id="space">
+        <r:Description xml:lang="en">All provinces</r:Description>
+        <r:Description xml:lang="fr">Toutes les provinces</r:Description>
+        <r:TopLevelReference><r:LevelName>Country</r:LevelName></r:TopLevelReference>
+        <r:LowestLevelReference><r:LevelName>Province</r:LevelName></r:LowestLevelReference>
+      </r:SpatialCoverage>
+      <r:TemporalCoverage id="time">
+        <r:ReferenceDate><r:StartDate>2025-01-01</r:StartDate><r:EndDate>2025-12-31</r:EndDate></r:ReferenceDate>
+      </r:TemporalCoverage>
+    </r:Coverage>
+    <r:AnalysisUnit>Person</r:AnalysisUnit>
+    <s:KindOfData>Survey data</s:KindOfData>
+    <r:OtherMaterial id="om-report" type="report">
+      <r:Citation><r:Title xml:lang="en">A report that is not the study</r:Title></r:Citation>
+    </r:OtherMaterial>
+    <c:ConceptualComponent id="cc" agency="ca.example" version="1.0.0">
+      <c:UniverseScheme id="us" agency="ca.example" version="1.0.0">
+        <c:Universe id="univ-residents" version="1.0.0">
+          <r:Label xml:lang="en">Residents</r:Label>
+          <c:HumanReadable xml:lang="en">Residents aged 15 and over</c:HumanReadable>
+          <c:HumanReadable xml:lang="fr">Résidents de 15 ans et plus</c:HumanReadable>
+        </c:Universe>
+      </c:UniverseScheme>
+    </c:ConceptualComponent>
+    <d:DataCollection id="dc-travel" agency="ca.example" version="1.0.0">
+      <r:Label xml:lang="en">Collection of the 2025 travel survey</r:Label>
+      <d:Methodology id="meth">
+        <d:TimeMethod id="tm"><r:Content xml:lang="en">Cross-section, every quarter</r:Content></d:TimeMethod>
+        <d:SamplingProcedure id="sp-en"><r:Content xml:lang="en">Stratified random sample of dwellings</r:Content></d:SamplingProcedure>
+        <d:SamplingProcedure id="sp-fr"><r:Content xml:lang="fr">Échantillon aléatoire stratifié de logements</r:Content></d:SamplingProcedure>
+        <d:DeviationFromSampleDesign id="dev"><r:Content xml:lang="en">None</r:Content></d:DeviationFromSampleDesign>
+      </d:Methodology>
+      <d:CollectionEvent id="ce">
+        <d:DataCollectorOrganizationReference><r:ID>org-field</r:ID>
+          <r:IdentifyingAgency>ca.example</r:IdentifyingAgency><r:Version>1.0.0</r:Version></d:DataCollectorOrganizationReference>
+        <d:DataCollectionDate><r:StartDate>2025-01-06</r:StartDate><r:EndDate>2025-12-19</r:EndDate></d:DataCollectionDate>
+        <d:DataCollectionFrequency><r:SimpleDate>2025</r:SimpleDate>
+          <d:IntendedFrequency>Quarterly</d:IntendedFrequency></d:DataCollectionFrequency>
+        <d:ModeOfCollection id="mode"><r:Content xml:lang="en">Telephone and web</r:Content></d:ModeOfCollection>
+        <d:CollectionSituation id="situ"><r:Content xml:lang="en">At home</r:Content></d:CollectionSituation>
+        <d:ActionToMinimizeLosses id="loss"><r:Content xml:lang="en">Three call-backs</r:Content></d:ActionToMinimizeLosses>
+      </d:CollectionEvent>
+      <d:ProcessingEvent id="pe">
+        <d:CleaningOperation><r:Description xml:lang="en">Edits for consistency</r:Description></d:CleaningOperation>
+        <d:Weighting id="w"><r:Content xml:lang="en">Design weights, then calibration</r:Content></d:Weighting>
+        <d:DataAppraisalInformation>
+          <d:ResponseRate>61 per cent</d:ResponseRate>
+          <d:SamplingError xml:lang="en">Coefficients of variation are published.</d:SamplingError>
+          <d:OtherAppraisalProcess xml:lang="en">Comparison with border counts</d:OtherAppraisalProcess>
+        </d:DataAppraisalInformation>
+      </d:ProcessingEvent>
+    </d:DataCollection>
+    <l:LogicalProduct id="lp" agency="ca.example" version="1.0.0">
+      <l:CategoryScheme id="cats" agency="ca.example" version="1.0.0">
+        <l:Category id="cat-dom" version="1.0.0"><r:Label xml:lang="en">Domestic</r:Label><r:Label xml:lang="fr">Intérieur</r:Label></l:Category>
+        <l:Category id="cat-out" version="1.0.0"><r:Label xml:lang="en">Outbound</r:Label><r:Label xml:lang="fr">Sortant</r:Label></l:Category>
+      </l:CategoryScheme>
+      <l:CodeScheme id="cl-dest" agency="ca.example" version="1.0.0">
+        <r:Label xml:lang="en">Destination</r:Label>
+        <l:Code><l:CategoryReference><r:ID>cat-dom</r:ID></l:CategoryReference><l:Value>1</l:Value></l:Code>
+        <l:Code><l:CategoryReference><r:ID>cat-out</r:ID></l:CategoryReference><l:Value>2</l:Value></l:Code>
+      </l:CodeScheme>
+      <l:VariableScheme id="vs" agency="ca.example" version="1.0.0">
+        <l:Variable id="v-dest" version="1.0.0">
+          <l:VariableName>DEST</l:VariableName>
+          <r:Label xml:lang="en">Destination</r:Label>
+          <l:Representation>
+            <l:CodeRepresentation><r:CodeSchemeReference><r:ID>cl-dest</r:ID></r:CodeSchemeReference></l:CodeRepresentation>
+          </l:Representation>
+        </l:Variable>
+        <l:Variable id="v-trips" version="1.0.0">
+          <l:VariableName>TRIPS</l:VariableName>
+          <r:Label xml:lang="en">Trips taken</r:Label>
+          <l:Representation><l:NumericRepresentation type="Integer"/></l:Representation>
+        </l:Variable>
+      </l:VariableScheme>
+    </l:LogicalProduct>
+    <pi:PhysicalInstance id="pi-2025" agency="ca.example" version="1.0.0">
+      <r:Citation><r:Title xml:lang="en">Travel Survey of Residents, 2025 file</r:Title></r:Citation>
+      <pi:RecordLayoutReference><r:ID>rl-1</r:ID></pi:RecordLayoutReference>
+      <pi:DataFileIdentification id="dfi-1"><pi:URI>travel2025.csv</pi:URI></pi:DataFileIdentification>
+    </pi:PhysicalInstance>
+    <a:Archive id="archive" agency="ca.example" version="1.0.0">
+      <a:ArchiveSpecific>
+        <a:ArchiveOrganizationReference><r:ID>org-archive</r:ID>
+          <r:IdentifyingAgency>ca.example</r:IdentifyingAgency><r:Version>1.0.0</r:Version></a:ArchiveOrganizationReference>
+        <a:Item>
+          <a:LocationInArchive xml:lang="en">Data centre, shelf 4</a:LocationInArchive>
+          <a:Access id="access">
+            <a:ConfidentialityStatement xml:lang="en">Protected under the Statistics Act.</a:ConfidentialityStatement>
+            <a:ConfidentialityStatement xml:lang="fr">Protégé par la Loi sur la statistique.</a:ConfidentialityStatement>
+            <a:AccessPermission><a:Statement xml:lang="en">Sign the access agreement.</a:Statement></a:AccessPermission>
+            <a:Restrictions xml:lang="en">Research use only.</a:Restrictions>
+            <a:CitationRequirement xml:lang="en">Cite the survey and its year.</a:CitationRequirement>
+            <a:AccessConditions xml:lang="en">In the data centre.</a:AccessConditions>
+            <a:Disclaimer xml:lang="en">Analyses are the user's.</a:Disclaimer>
+            <a:ContactOrganizationReference><r:ID>org-archive</r:ID>
+              <r:IdentifyingAgency>ca.example</r:IdentifyingAgency><r:Version>1.0.0</r:Version></a:ContactOrganizationReference>
+          </a:Access>
+          <a:AvailabilityStatus xml:lang="en">Available</a:AvailabilityStatus>
+        </a:Item>
+      </a:ArchiveSpecific>
+      <a:OrganizationScheme id="orgs" agency="ca.example" version="1.0.0">
+        <a:Organization id="org-office" version="1.0.0">
+          <a:OrganizationName xml:lang="en">Example Statistics Office</a:OrganizationName>
+          <a:OrganizationName xml:lang="fr">Office de statistique exemple</a:OrganizationName>
+        </a:Organization>
+        <a:Organization id="org-ministry" version="1.0.0">
+          <a:OrganizationName xml:lang="en">Ministry of Tourism</a:OrganizationName>
+        </a:Organization>
+        <a:Organization id="org-field" version="1.0.0">
+          <a:OrganizationName xml:lang="en">Field Operations</a:OrganizationName>
+        </a:Organization>
+        <a:Organization id="org-archive" version="1.0.0">
+          <a:OrganizationName xml:lang="en">Research Data Centre</a:OrganizationName>
+        </a:Organization>
+      </a:OrganizationScheme>
+    </a:Archive>
+  </s:StudyUnit>
+</ddi:DDIInstance>

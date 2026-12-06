@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic DDI-Codebook 2.5 file with a full study documentation, in
+     English and French: the source of the reference metadata tests. Valid
+     against the official DDI-Codebook 2.5 schema. -->
+<codeBook xmlns="ddi:codebook:2_5" version="2.5" ID="CB-TRAVEL" xml:lang="en">
+  <docDscr>
+    <citation>
+      <titlStmt>
+        <titl>Codebook of the Travel Survey</titl>
+        <IDNo agency="ca.example">CB-TRAVEL-1</IDNo>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty>Metadata Division</AuthEnty>
+      </rspStmt>
+      <prodStmt>
+        <producer>Example Statistics Office</producer>
+        <prodDate date="2025-07-15"/>
+      </prodStmt>
+      <verStmt>
+        <version date="2025-07-15">1.0</version>
+      </verStmt>
+    </citation>
+  </docDscr>
+  <stdyDscr>
+    <citation>
+      <titlStmt>
+        <titl>Travel Survey of Residents</titl>
+        <subTitl>Trips taken in 2025</subTitl>
+        <parTitl xml:lang="fr">Enquête sur les voyages des résidents</parTitl>
+        <IDNo agency="ca.example">TSR-2025</IDNo>
+      </titlStmt>
+      <rspStmt>
+        <AuthEnty affiliation="Example Statistics Office">Tourism Statistics Division</AuthEnty>
+        <AuthEnty affiliation="Example Statistics Office">Survey Methods Division</AuthEnty>
+        <othId role="reviewer">Data Quality Section</othId>
+      </rspStmt>
+      <prodStmt>
+        <producer abbr="ESO">Example Statistics Office</producer>
+        <copyright>© Example Statistics Office, 2025</copyright>
+        <prodDate date="2025-06-30"/>
+        <software version="29">SPSS</software>
+        <fundAg>Ministry of Tourism</fundAg>
+      </prodStmt>
+      <distStmt>
+        <distrbtr>Example Statistics Office</distrbtr>
+        <contact email="travel@example.org">Client Services</contact>
+        <distDate date="2025-09-01"/>
+      </distStmt>
+      <serStmt>
+        <serName>Travel surveys</serName>
+      </serStmt>
+      <verStmt>
+        <version date="2025-09-01">2.1</version>
+      </verStmt>
+    </citation>
+    <stdyInfo>
+      <subject>
+        <keyword>travel</keyword>
+        <keyword xml:lang="fr">voyage</keyword>
+        <keyword>tourism</keyword>
+        <keyword xml:lang="fr">tourisme</keyword>
+        <keyword/>
+        <topcClas vocab="ELSST">Leisure</topcClas>
+      </subject>
+      <abstract>The survey counts the trips that residents take, and what they spend.</abstract>
+      <abstract xml:lang="fr">L'enquête compte les voyages des résidents et leurs dépenses.</abstract>
+      <sumDscr>
+        <timePrd event="start" date="2025-01-01"/>
+        <timePrd event="end" date="2025-12-31"/>
+        <collDate event="single" date="2026-01">January 2026</collDate>
+        <nation abbr="EX">Exampleland</nation>
+        <geogCover>The whole country</geogCover>
+        <geogCover xml:lang="fr">Tout le pays</geogCover>
+        <anlyUnit>Person</anlyUnit>
+        <anlyUnit xml:lang="fr">Personne</anlyUnit>
+        <universe>Residents aged 15 and over</universe>
+        <dataKind>Sample survey data</dataKind>
+      </sumDscr>
+    </stdyInfo>
+    <method>
+      <!-- How the data were collected, then how good they are. -->
+      <dataColl>
+        <timeMeth>Cross-section</timeMeth>
+        <dataCollector>Example Statistics Office</dataCollector>
+        <frequenc>Monthly</frequenc>
+        <sampProc>Stratified random sample of dwellings</sampProc>
+        <collMode>Computer-assisted telephone interview</collMode>
+        <resInstru>Structured questionnaire</resInstru>
+        <weight>Weights adjust for non-response</weight>
+        <cleanOps>Edits for consistency</cleanOps>
+      </dataColl>
+      <notes>Collection paused in August.</notes>
+      <anlyInfo>
+        <respRate>62%</respRate>
+        <EstSmpErr>Coefficients of variation are published with each table.</EstSmpErr>
+        <dataAppr/>
+      </anlyInfo>
+    </method>
+    <dataAccs>
+      <setAvail>
+        <accsPlac>Research data centres</accsPlac>
+        <avlStatus>Available</avlStatus>
+      </setAvail>
+      <useStmt>
+        <confDec required="yes">The data are confidential under the Statistics Act.</confDec>
+        <restrctn>Microdata only in research data centres</restrctn>
+        <citReq>Source: Example Statistics Office, Travel Survey of Residents, 2025.</citReq>
+        <conditions>Open licence for the tables</conditions>
+        <disclaimer>The users are responsible for their analyses.</disclaimer>
+      </useStmt>
+    </dataAccs>
+  </stdyDscr>
+  <fileDscr ID="F1">
+    <fileTxt><fileName>Travel survey 2025</fileName></fileTxt>
+  </fileDscr>
+  <dataDscr>
+    <var ID="V1" name="PROVINCE" files="F1" intrvl="discrete">
+      <labl>Province of residence</labl>
+      <labl xml:lang="fr">Province de résidence</labl>
+      <catgry><catValu>N</catValu><labl>North</labl><labl xml:lang="fr">Nord</labl></catgry>
+      <catgry><catValu>S</catValu><labl>South</labl><labl xml:lang="fr">Sud</labl></catgry>
+      <varFormat type="character" schema="other"/>
+    </var>
+    <var ID="V2" name="TRIPS" files="F1" intrvl="contin">
+      <labl>Number of trips</labl>
+      <labl xml:lang="fr">Nombre de voyages</labl>
+      <varFormat type="numeric" schema="other"/>
+    </var>
+  </dataDscr>
+</codeBook>

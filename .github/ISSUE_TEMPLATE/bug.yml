@@ -1,0 +1,32 @@
+name: Bug report / Rapport de bogue
+description: Something converts wrongly or crashes. / Une conversion est fausse ou plante.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / Que s'est-il passé?
+      description: What you ran, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command or code / Commande ou code
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input / Entrée
+      description: >-
+        The DDI-L tool and version that made the file (e.g. Colectica 7), and,
+        if you can share it, a small file that shows the problem. Remove any
+        confidential content first.
+  - type: input
+    id: version
+    attributes:
+      label: ddi2sdmx version (`ddi2sdmx --version`) and Python version
+    validations:
+      required: true

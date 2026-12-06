@@ -1,0 +1,11 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX disco: <http://rdf-vocabulary.ddialliance.org/discovery#>
+PREFIX ddigraph: <https://pbisson44.github.io/ddigraph/ns/1.0/>
+PREFIX ddi2sdmx: <https://ddi2sdmx.example.org/prov#>
+SELECT ?type ?component ?question WHERE {
+  ?component prov:wasDerivedFrom ?variable ;
+             ddi2sdmx:sdmxType ?type .
+  ?variable ddigraph:referencesQuestion/disco:questionText ?question .
+  FILTER (?type IN ("Dimension", "DataAttribute"))
+}
+ORDER BY ?type

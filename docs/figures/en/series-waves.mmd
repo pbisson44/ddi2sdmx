@@ -1,0 +1,13 @@
+flowchart LR
+  subgraph series["Survey_series.xml"]
+    w_pi_2024["PhysicalInstance pi-2024<br>Survey 2024<br>SEX, INCOME"]
+    w_pi_2025["PhysicalInstance pi-2025<br>Survey 2025<br>SEX, REGION"]
+  end
+  d_pi_2024["DataStructure EXAMPLE:SURVEY_2024(1.0.0)<br>Dimension SEX<br>Attribute INCOME<br>Measure OBS_VALUE"]
+  w_pi_2024 -->|"--physical-instance pi-2024"| d_pi_2024
+  d_pi_2025["DataStructure EXAMPLE:SURVEY_2025(1.0.0)<br>Dimension SEX<br>Dimension REGION<br>Measure OBS_VALUE"]
+  w_pi_2025 -->|"--physical-instance pi-2025"| d_pi_2025
+  classDef ddi fill:#f1f5f9,stroke:#64748b,color:#0f172a
+  class w_pi_2024,w_pi_2025 ddi
+  classDef sdmx fill:#f0fdfa,stroke:#0f766e,color:#0f172a
+  class d_pi_2024,d_pi_2025 sdmx
