@@ -64,7 +64,7 @@ proofs = ["z3-solver>=4.13"]
 docs = ["zensical==0.1.2", "mkdocstrings-python==2.0.11"]
 # Exact pins: a new release of a checker must not change a result by surprise.
 dev = [
-  "pytest==9.0.3",
+  "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-bdd==9.0.1",
   "hypothesis==6.170.12",
