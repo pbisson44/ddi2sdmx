@@ -64,18 +64,18 @@ proofs = ["z3-solver>=4.13"]
 docs = ["zensical==0.1.2", "mkdocstrings-python==2.0.11"]
 # Exact pins: a new release of a checker must not change a result by surprise.
 dev = [
-  "pytest==9.0.3",
+  "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-bdd==9.0.1",
   "hypothesis==6.170.12",
-  "ruff==0.15.14",
-  "mypy==2.4.1",
+  "ruff==0.17.6",
+  "mypy==2.1.0",
   "lxml-stubs==0.5.1",
-  "pymarkdownlnt==0.9.41",
+  "pymarkdownlnt==0.9.42",
   "pip-audit==2.10.1",
   "twine==7.0.0",
   "hatch==1.16.5",
-  "mutmut==3.7.0; sys_platform != 'win32'",
+  "mutmut==3.10.0; sys_platform != 'win32'",
   "xmlschema==4.3.2",
   "crosshair-tool==0.0.112",
   # Coverage-guided fuzzing; wheels exist for Linux and Python 3.12+ only.
