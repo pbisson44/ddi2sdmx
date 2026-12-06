@@ -111,7 +111,7 @@ jobs:
           subject-path: dist/*
 
       - name: Attest the SBOM
-        uses: actions/attest-sbom@v2
+        uses: actions/attest-sbom@v4
         with:
           subject-path: dist/*.whl
           sbom-path: sbom/*.cdx.json
