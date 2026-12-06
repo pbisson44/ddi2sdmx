@@ -798,7 +798,25 @@ Mise en place, une seule fois :
 - Sur PyPI et sur TestPyPI, pour `ddi2sdmx` et pour `ddi2sdmx-core`, un
   éditeur de confiance (trusted publisher) qui nomme `pbisson44/ddi2sdmx`, le
   flux `release.yml` et l'environnement `pypi` (`testpypi` sur TestPyPI).
-  Aucun jeton n'est conservé.
+  Aucun jeton n'est conservé. Nommez toujours l'environnement : un éditeur
+  valable pour tout environnement permet à n'importe quelle tâche de
+  `release.yml` de publier, sans attendre votre approbation.
+- Avant sa première version, un paquet n'a pas encore de projet : son
+  éditeur est donc un éditeur *en attente* (pending publisher), ajouté sous
+  **Your account → Publishing**. Deux éditeurs en attente qui nomment le
+  même dépôt, le même flux et le même environnement ne fonctionnent pas
+  ensemble : une tâche peut recevoir celui de l'autre paquet. Ajoutez-les
+  donc un à la fois : celui de `ddi2sdmx-core`, puis approuvez « Publish
+  ddi2sdmx-core », qui crée son projet ; ensuite celui de `ddi2sdmx`, avant
+  d'approuver « Publish ddi2sdmx ». Après la première version, l'éditeur de
+  chaque projet se trouve sous ses propres **Settings → Publishing**, et il
+  n'y a plus rien à mettre en place.
+- Si une tâche de publication échoue avec « Non-user identities cannot
+  create new projects », son jeton venait de l'éditeur en attente de l'autre
+  paquet, qui a créé ce projet-là, vide. Ajoutez l'éditeur en attente qui
+  manque, puis **Re-run failed jobs**. Sur TestPyPI, si ses tâches ne
+  demandent aucune approbation, c'est ainsi que se passe la première
+  publication à blanc.
 - Dans GitHub, les environnements `pypi` et `testpypi` (**Settings →
   Environments**). Pour approuver chaque publication avant son départ,
   inscrivez-vous comme relecteur obligatoire (required reviewer) de `pypi`.

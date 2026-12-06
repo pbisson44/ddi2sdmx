@@ -18,7 +18,11 @@ name: Release
 #
 # One-time setup, on PyPI and TestPyPI, for each of ddi2sdmx and
 # ddi2sdmx-core: a trusted publisher naming this repository, this workflow
-# (release.yml) and the environment pypi (testpypi on TestPyPI).
+# (release.yml) and the environment pypi (testpypi on TestPyPI). Before a
+# package's first release, its publisher is a pending one, and two pending
+# publishers with the same repository, workflow and environment can mix up:
+# add ddi2sdmx-core's, approve its job, then add ddi2sdmx's (see "Releasing"
+# in the contributing guide).
 
 on:
   push:

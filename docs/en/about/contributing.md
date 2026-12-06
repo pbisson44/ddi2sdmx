@@ -783,6 +783,21 @@ One-time setup:
 - On PyPI and on TestPyPI, for each of `ddi2sdmx` and `ddi2sdmx-core`, a
   trusted publisher naming `pbisson44/ddi2sdmx`, the workflow `release.yml`
   and the environment `pypi` (`testpypi` on TestPyPI). No token is stored.
+  Always name the environment: a publisher for any environment lets any job
+  in `release.yml` publish, without waiting for your approval.
+- Before its first release, a package has no project yet, so its publisher
+  is a *pending* one, added under **Your account → Publishing**. Two pending
+  publishers that name the same repository, workflow and environment do not
+  work together: a job can get the other package's. So add them one at a
+  time: `ddi2sdmx-core`'s, then approve "Publish ddi2sdmx-core", which
+  creates its project; then `ddi2sdmx`'s, before you approve "Publish
+  ddi2sdmx". After the first release, each project's publisher is under its
+  own **Settings → Publishing**, and there is nothing more to set up.
+- If a publish job fails with "Non-user identities cannot create new
+  projects", its token came from the other package's pending publisher,
+  which created that project, empty. Add the missing pending publisher, then
+  **Re-run failed jobs**. On TestPyPI, if its jobs need no approval, this is
+  how the first dry run goes.
 - In GitHub, the environments `pypi` and `testpypi` (**Settings →
   Environments**). To approve each release before it is published, make
   yourself a required reviewer of `pypi`.
