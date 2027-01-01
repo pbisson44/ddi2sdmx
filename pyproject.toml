@@ -68,7 +68,7 @@ dev = [
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
   "pytest-bdd==9.0.1",
-  "hypothesis==6.170.12",
+  "hypothesis==6.179.0",
   "ruff==0.17.6",
   "mypy==2.4.1",
   "lxml-stubs==0.5.1",
