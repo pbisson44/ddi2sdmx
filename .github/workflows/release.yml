@@ -54,7 +54,7 @@ jobs:
       core: ${{ steps.plan.outputs.core }}
       index: ${{ steps.plan.outputs.index }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Every tag, to see which versions are already published.
           fetch-depth: 0
@@ -74,7 +74,7 @@ jobs:
       id-token: write
       attestations: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Date the files by the last commit (reproducible builds)
         run: echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
@@ -154,7 +154,7 @@ jobs:
           - { os: macos-latest, target: aarch64, manylinux: "" }
           - { os: windows-latest, target: x64, manylinux: "" }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Date the files by the last commit (reproducible builds)
         shell: bash
@@ -189,7 +189,7 @@ jobs:
         os: [ubuntu-latest, macos-latest]
         python: ["3.14t", "3.15t"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v7
         with:
@@ -215,7 +215,7 @@ jobs:
     if: needs.plan.outputs.core == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Build the sdist
         uses: PyO3/maturin-action@v1
@@ -280,7 +280,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -333,7 +333,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 

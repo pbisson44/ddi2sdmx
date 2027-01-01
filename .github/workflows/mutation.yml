@@ -35,7 +35,7 @@ jobs:
       matrix:
         shard: [provenance, convert, backends, rest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -81,7 +81,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Fetch the shards' results
         uses: actions/download-artifact@v8
