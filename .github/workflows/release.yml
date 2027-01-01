@@ -114,7 +114,7 @@ jobs:
           echo "path=$path" >> "$GITHUB_OUTPUT"
 
       - name: Attest build provenance (SLSA)
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: dist/*
 
@@ -249,7 +249,7 @@ jobs:
       # (.dist-info/sboms/).
       - name: Attest build provenance (SLSA)
         if: needs.plan.outputs.index == 'pypi'
-        uses: actions/attest-build-provenance@v2
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: dist/*
 
