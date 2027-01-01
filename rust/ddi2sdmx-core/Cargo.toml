@@ -24,7 +24,7 @@ abi3 = ["python", "pyo3/abi3-py311"]
 indexmap = { version = "2.14", features = ["serde"] }
 memchr = "2.8"
 pyo3 = { version = "0.30", optional = true }
-quick-xml = "0.42"
+quick-xml = "0.43"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = { version = "1.0", features = ["preserve_order"] }
 simdutf8 = "0.1"
